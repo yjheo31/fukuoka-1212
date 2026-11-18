@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>엄마랑 후쿠오카</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#F7F6F1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="후쿠오카">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gothic+A1:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Jua&family=Zen+Kaku+Gothic+New:wght@700&display=swap">
+<style>
+/* Layout: 밝은 종이 리플렛. 폰은 한 면씩 넘기고, 넓은 화면은 접힌 3면이 펼쳐짐.
+   의도적으로 밝은 한 가지 테마만 사용 (눈 피로 줄이기) */
+:root{
+  color-scheme:light;
+  --page:#F7F6F1;
+  --paper:#EEEAE0;
+  --paper-2:#FBFAF6;
+  --olive:#4B491B;
+  --text:#2D2B21;
+  --text-2:#6A6752;
+  --line:#D8D2C1;
+  --red:#E2533B;
+  --teal:#5DB1AF;
+  --teal-ink:#2A7E7C;
+  --mustard:#EBC03F;
+  --mustard-ink:#9C740C;
+  --green:#2F7A4C;
+  --cobalt:#2557B3;
+  --sky:#A6D8EE;
+  --sea:#DCEEF6;
+  --f-title:"Archivo Black","Gothic A1",system-ui,sans-serif;
+  --f-head:"Gothic A1","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-round:"Jua","Gothic A1",system-ui,sans-serif;
+  --f-jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+html,body{background:var(--page)}
+body{color:var(--text);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+
+/* ---------- top bar ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--page)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--page);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 10px}
+.bar-in{max-width:1140px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.brand b{font:400 18px/1 var(--f-title);color:var(--olive);letter-spacing:.01em}
+.brand b span{font:700 14px var(--f-jp);margin-left:6px}
+.brand small{font:500 12px var(--f-mono);color:var(--text-2)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--paper-2);color:var(--text);font:700 13px/1 var(--f-head);
+  padding:8px 11px;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip i{width:9px;height:9px;background:var(--c,var(--olive));display:block}
+.chip[aria-current="true"]{background:var(--olive);color:var(--paper-2);border-color:var(--olive)}
+.chip .today{font:600 10px/1 var(--f-mono);background:var(--red);color:#fff;padding:3px 5px;border-radius:2px}
+
+/* ---------- brochure strip ---------- */
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:6px 28px}
+.strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;align-items:flex-start;gap:10px;scrollbar-width:none;position:relative;
+  overscroll-behavior-x:contain;transition:height .25s ease;
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  scroll-padding-left:max(16px,env(safe-area-inset-left,0px))}
+.strip::-webkit-scrollbar{display:none}
+.panel{flex:0 0 calc(100% - 14px);min-width:0;scroll-snap-align:start;background:var(--paper);padding:22px 20px 26px;position:relative;
+  display:flex;flex-direction:column;gap:18px;border-radius:2px;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(75,73,27,.35)}
+@media (min-width:760px){
+  .strip{gap:0;align-items:stretch;box-shadow:0 22px 40px -26px rgba(75,73,27,.45);margin-inline:0;padding-inline:0;scroll-padding-left:0;height:auto!important}
+  .panel{flex-basis:50%;border-radius:0;padding:28px 26px 32px;box-shadow:none}
+  .panel+.panel{background-image:linear-gradient(90deg,rgba(75,73,27,.10),rgba(75,73,27,0) 22px)}
+}
+@media (min-width:1080px){.panel{flex-basis:calc(100% / 3)}}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px}
+.pager button{border:1.5px solid var(--olive);background:var(--paper-2);color:var(--olive);font:700 14px var(--f-head);padding:10px 16px;border-radius:3px;cursor:pointer}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager span{font:500 12px var(--f-mono);color:var(--text-2)}
+
+/* ---------- shared ---------- */
+.eyebrow{font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+.ttl{font:400 34px/.95 var(--f-title);color:var(--olive);letter-spacing:-.01em}
+.ttl-ko{font:800 26px/1.15 var(--f-head);color:var(--olive);letter-spacing:-.02em}
+.jp{font-family:var(--f-jp);font-weight:700}
+.muted{color:var(--text-2)}
+.note{font-size:12.5px;color:var(--text-2);line-height:1.55;margin:0}
+.note b{color:var(--text)}
+
+/* DAY tiles — 글자마다 다른 색 타일 */
+.dayhead{display:flex;flex-direction:column;gap:8px}
+.daytitle{display:flex;gap:3px}
+.daytitle span{width:38px;height:42px;display:grid;place-items:center;font:400 27px/1 var(--f-title);background:var(--b);color:var(--f)}
+.dayhead p{margin:0;font:700 14px var(--f-head);color:var(--olive)}
+.dayhead p small{font:500 12px var(--f-mono);color:var(--text-2);margin-right:8px}
+
+/* schedule */
+.sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sched li{display:grid;grid-template-columns:48px 1fr;gap:4px 10px;padding:11px 0;border-top:1px solid var(--line)}
+.sched li:last-child{border-bottom:1px solid var(--line)}
+.sched time{font:600 13px/1.45 var(--f-mono);color:var(--c);font-variant-numeric:tabular-nums}
+.sched .what{min-width:0;display:flex;flex-direction:column;gap:2px}
+.sched b{font:800 15px/1.4 var(--f-head);color:var(--text)}
+.sched li.meal b::before{content:"";display:inline-block;width:9px;height:9px;background:var(--red);margin-right:7px;vertical-align:1px}
+.sched .jp{font-size:12.5px;color:var(--text-2)}
+.sched small{font-size:13px;color:var(--text-2);line-height:1.5}
+.sched small b{font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.ride{display:inline-flex;align-items:center;gap:5px;font:700 12px/1 var(--f-head);padding:5px 8px;border:1.5px solid var(--cobalt);color:var(--cobalt);border-radius:2px;background:var(--paper-2)}
+.ride svg{width:14px;height:14px}
+.ride em{font:600 12px var(--f-mono);font-style:normal}
+.maplink{font:700 12px/1 var(--f-head);padding:6px 8px;background:var(--sky);color:var(--cobalt);text-decoration:none;border-radius:2px}
+.maplink:hover{background:var(--cobalt);color:#fff}
+.box{background:var(--paper-2);border-left:6px solid var(--c);padding:12px 14px;font-size:13.5px;line-height:1.55}
+.box b{color:var(--c)}
+
+/* ---------- cover ---------- */
+.cover{justify-content:space-between;min-height:600px}
+.cover .big{font:400 clamp(66px,20vw,94px)/.86 var(--f-title);color:var(--olive);letter-spacing:-.02em;margin:0}
+.cover-meta{display:flex;justify-content:space-between;gap:10px;font:800 14px/1.25 var(--f-head);color:var(--olive)}
+.cover-meta span:last-child{text-align:right}
+.illo{display:block;width:100%;height:auto;max-width:100%}
+
+/* ---------- ticket (overview) ---------- */
+.ticket{background:var(--mustard);color:var(--olive)}
+@media (min-width:760px){.panel.ticket+.panel,.panel+.panel.ticket{background-image:none}}
+.ticket .serial{display:flex;justify-content:space-between;font:600 12px var(--f-mono);letter-spacing:.06em}
+.ticket .serial b{color:var(--red);font-weight:600}
+.route{display:flex;align-items:center;gap:14px}
+.route h2{font:400 46px/.95 var(--f-title);letter-spacing:-.02em}
+.route small{display:block;font:600 12px var(--f-mono);margin-top:6px}
+.star{width:96px;height:96px;flex:0 0 96px;margin-left:auto;position:relative}
+.star svg{width:100%;height:100%}
+.star span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 17px/1.1 var(--f-head);color:var(--mustard)}
+.vert{position:absolute;right:8px;top:120px;writing-mode:vertical-rl;font:600 11px var(--f-mono);letter-spacing:.18em;opacity:.75}
+.tdays{display:flex;flex-direction:column}
+.tdays a{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:9px 0;border-top:1.5px solid rgba(75,73,27,.25);text-decoration:none}
+.tdays a:last-child{border-bottom:1.5px solid rgba(75,73,27,.25)}
+.tdays .t{width:34px;height:34px;display:grid;place-items:center;font:400 18px var(--f-title);background:var(--b);color:var(--f)}
+.tdays strong{display:block;font:800 14.5px/1.3 var(--f-head)}
+.tdays small{font-size:12.5px;opacity:.8}
+.perf{border:0;border-top:2px dashed var(--olive);opacity:.45;margin:2px 0}
+.stub{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin:0}
+.stub dt{font:600 11px/1.9 var(--f-mono);letter-spacing:.08em}
+.stub dd{margin:0;font-weight:500}
+
+/* ---------- map ---------- */
+.mapcard{background:var(--paper-2);border:2px solid var(--sky);border-radius:2px;overflow:hidden}
+.mapcard svg{display:block;width:100%;height:auto}
+.spots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px}
+.spots li{display:flex;align-items:center;gap:7px}
+.spots i{font:600 11px/1 var(--f-mono);font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:0 0 20px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 12px var(--f-head);color:var(--olive)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:18px;height:5px;background:var(--c)}
+
+/* ---------- fare ---------- */
+.bubbles{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.bubbles span{width:58px;height:58px;border-radius:50%;background:var(--paper-2);border:3px solid var(--cobalt);color:var(--cobalt);
+  display:grid;place-items:center;font:400 32px/1 var(--f-round)}
+.bubbles span:nth-child(even){transform:translateY(6px)}
+.bubbles span.fill{background:var(--cobalt);color:#fff}
+.legs{list-style:none;margin:0;padding:0;position:relative}
+.legs::before{content:"";position:absolute;left:17px;top:18px;bottom:22px;width:3px;background:var(--cobalt)}
+.legs::after{content:"";position:absolute;left:11px;bottom:12px;border:7.5px solid transparent;border-top:10px solid var(--cobalt)}
+.legs li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:7px 0;position:relative}
+.legs .ic{width:38px;height:38px;border-radius:50%;background:var(--paper-2);border:2.5px solid var(--cobalt);color:var(--cobalt);display:grid;place-items:center;position:relative;z-index:1}
+.legs .ic svg{width:19px;height:19px}
+.legs .ic.free{border-style:dashed}
+.legs .w{min-width:0}
+.legs strong{display:block;font:700 13.5px/1.35 var(--f-head)}
+.legs small{display:block;font-size:12px;color:var(--text-2)}
+.legs .d{font:600 10px/1 var(--f-mono);padding:2px 4px;margin-right:5px;background:var(--b);color:var(--f);vertical-align:1px}
+.legs .yen{font:600 14px var(--f-mono);text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+.total{background:var(--cobalt);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-radius:2px}
+.total span{font:700 13px var(--f-head)}
+.total b{font:600 20px var(--f-mono)}
+.total small{font:500 12px var(--f-mono);opacity:.85;margin-left:8px}
+
+/* ---------- food ---------- */
+.foods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.food{display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--paper-2);padding:10px}
+.food .ft{height:86px;background:var(--b);display:grid;place-items:center}
+.food .ft svg{width:56px;height:56px}
+.food strong{font:800 14px var(--f-head)}
+.food .jp{font-size:12px;color:var(--text-2)}
+.food small{font-size:12px;color:var(--text-2);line-height:1.45}
+.food .when{font:600 10.5px var(--f-mono);color:var(--olive);margin-top:auto}
+.berry{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--red);color:#fff;padding:12px}
+.berry svg{width:64px;height:64px}
+.berry b{font:800 15px var(--f-head);display:block}
+.berry span{font-size:13px;opacity:.95}
+
+/* ---------- tip ---------- */
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.facts li{display:grid;grid-template-columns:14px 82px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;align-items:baseline}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+.facts li::before{content:"";width:9px;height:9px;background:var(--red)}
+.facts b{font:800 13.5px var(--f-head);color:var(--olive)}
+.phr{display:flex;flex-direction:column}
+.phr div{display:grid;grid-template-columns:14px 1fr auto;gap:2px 8px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+.phr div:last-child{border-bottom:1px solid var(--line)}
+.phr div::before{content:"";width:9px;height:9px;background:var(--teal);grid-row:1/3;align-self:center}
+.phr .ja{font:700 15px var(--f-jp)}
+.phr .ko{font-size:12.5px;color:var(--text-2);grid-column:2}
+.phr .rd{font:700 11.5px var(--f-head);color:var(--teal-ink);grid-row:1/3;grid-column:3;align-self:center;text-align:right;background:var(--paper-2);padding:4px 6px}
+
+/* ---------- check ---------- */
+.band{background:var(--cobalt);color:#fff;margin:-22px -20px 0;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px}
+@media (min-width:760px){.band{margin:-28px -26px 0;padding:22px 26px 18px}}
+.band .serial{font:600 11px var(--f-mono);letter-spacing:.1em;opacity:.85}
+.band h2{font:800 26px/1.15 var(--f-head)}
+.progress{display:flex;align-items:center;gap:10px;font:600 12px var(--f-mono);color:var(--text-2)}
+.progress div{flex:1;height:8px;background:var(--line);overflow:hidden}
+.progress div i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.checks{display:flex;flex-direction:column}
+.checks label{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px;line-height:1.45}
+.checks label:last-child{border-bottom:1px solid var(--line)}
+.checks input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--green)}
+.checks b{font:800 14px var(--f-head)}
+.checks small{display:block;color:var(--text-2);font-size:12.5px}
+.checks input:checked+span{color:var(--text-2)}
+.checks input:checked+span>b{text-decoration:line-through;text-decoration-color:var(--red)}
+.tel{font:600 14px var(--f-mono);user-select:all;color:var(--text)}
+.tax{background:var(--sky);color:var(--text);padding:14px;font-size:13.5px;line-height:1.6}
+.tax h3{font:800 15px var(--f-head);color:var(--cobalt);margin-bottom:6px}
+.tax ul{margin:0;padding-left:18px}
+.qrs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qr{background:var(--paper-2);padding:10px;display:flex;flex-direction:column;gap:7px;text-decoration:none;min-width:0}
+.qr .code{background:#fff;aspect-ratio:1;max-width:100%;display:grid;place-items:center;padding:6px}
+.qr .code svg{width:100%;height:auto;display:block}
+.qr strong{font:800 13px/1.3 var(--f-head);background:var(--sky);color:var(--cobalt);padding:4px 6px;align-self:flex-start}
+.qr small{font-size:11.5px;color:var(--text-2);line-height:1.35}
+
+/* ---------- bye ---------- */
+.bye{justify-content:space-between;min-height:560px}
+.bye .big{font:400 clamp(66px,19vw,90px)/.86 var(--f-title);color:var(--olive);letter-spacing:-.02em;display:flex;align-items:flex-end;gap:8px}
+.bye .burst{width:.55em;height:.55em;flex:0 0 auto;margin-bottom:.1em}
+.signoff{display:flex;justify-content:flex-end;align-items:center;gap:8px;font:400 34px/.9 var(--f-title);color:var(--olive);text-align:right}
+.signoff svg{width:30px;height:30px}
+
+@media (max-width:759px){
+  .panel{padding:18px 16px 20px;gap:14px}
+  .band{margin:-18px -16px 0;padding:16px 16px 14px}
+  .cover,.bye{min-height:0;gap:22px}
+  .cover .big{font-size:clamp(60px,18vw,84px)}
+  .sched li{grid-template-columns:44px 1fr;padding:9px 0}
+  .sched b{font-size:14.5px}
+  .sched small{font-size:12.5px;line-height:1.45}
+  .row{margin-top:3px}
+  .ttl{font-size:30px}
+  .pager button{display:none}
+  .pager{justify-content:center;flex-direction:column;gap:6px}
+}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dots i{width:6px;height:6px;background:var(--line);display:block;transition:width .2s,background .2s}
+.dots i.on{width:18px;background:var(--olive)}
+.hint{font:600 12px var(--f-head);color:var(--text-2);text-align:center}
+@media (min-width:760px){.dots,.hint{display:none}}
+@media (max-width:340px){.foods,.qrs,.spots{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 교통 아이콘 -->
+    <symbol id="i-bus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v3M16 18v3"/></g><circle cx="8" cy="14.5" r="1.3" fill="currentColor"/><circle cx="16" cy="14.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="15" rx="4"/><path d="M5 10h14M8 21l2-3.5M16 21l-2-3.5"/></g><circle cx="9" cy="13.5" r="1.2" fill="currentColor"/><circle cx="15" cy="13.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-sub" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 17V7a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v10z"/><path d="M6 11h12M8 21l2-4M16 21l-2-4"/></g></symbol>
+    <symbol id="i-van" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 16V8a2 2 0 0 1 2-2h11l5 5v5z"/><path d="M14 6v5h6"/></g><circle cx="7" cy="17" r="2" fill="currentColor"/><circle cx="17" cy="17" r="2" fill="currentColor"/></symbol>
+    <!-- 음식 아이콘 -->
+    <symbol id="f-pot" viewBox="0 0 48 48"><path d="M8 22h32v6a14 14 0 0 1-14 14h-4A14 14 0 0 1 8 28z" fill="#4B491B"/><rect x="4" y="22" width="40" height="4" rx="2" fill="#4B491B"/><path d="M17 16c-2-3 2-5 0-8M24 16c-2-3 2-5 0-8M31 16c-2-3 2-5 0-8" stroke="#FBFAF6" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="f-bowl" viewBox="0 0 48 48"><path d="M10 6l22 16M16 4l20 18" stroke="#4B491B" stroke-width="2.5" stroke-linecap="round"/><path d="M5 22h38a19 17 0 0 1-38 0z" fill="#4B491B"/><path d="M14 22c3-4 7-4 10 0s7 4 10 0" stroke="#EBC03F" stroke-width="2.5" fill="none"/></symbol>
+    <symbol id="f-katsu" viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="20" rx="9" fill="#4B491B"/><path d="M15 14v20M24 14v20M33 14v20" stroke="#E2533B" stroke-width="3"/></symbol>
+    <symbol id="f-skewer" viewBox="0 0 48 48"><path d="M8 44L40 4" stroke="#4B491B" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14" r="6.5" fill="#4B491B"/><circle cx="24" cy="24" r="6.5" fill="#E2533B"/><circle cx="16" cy="34" r="6.5" fill="#4B491B"/></symbol>
+    <symbol id="f-mentai" viewBox="0 0 48 48"><path d="M5 24h38a19 17 0 0 1-38 0z" fill="#4B491B"/><path d="M10 22c2-9 12-11 14-4-4 6-10 7-14 4zM24 20c3-8 13-8 14-1-4 5-10 6-14 1z" fill="#E2533B"/></symbol>
+    <symbol id="f-mochi" viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="#FBFAF6"/><g fill="#E2533B"><circle cx="24" cy="21" r="3.2"/><circle cx="28.8" cy="24.5" r="3.2"/><circle cx="27" cy="30" r="3.2"/><circle cx="21" cy="30" r="3.2"/><circle cx="19.2" cy="24.5" r="3.2"/></g></symbol>
+    <symbol id="f-tray" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="26" rx="3" fill="#4B491B"/><circle cx="15" cy="21" r="5" fill="#EBC03F"/><circle cx="33" cy="21" r="5" fill="#E2533B"/><rect x="11" y="29" width="26" height="5" rx="2.5" fill="#FBFAF6"/></symbol>
+    <symbol id="f-berry" viewBox="0 0 48 48"><path d="M24 44C10 34 6 22 12 16c4-4 9-3 12 0 3-3 8-4 12 0 6 6 2 18-12 28z" fill="#FBFAF6"/><path d="M16 12l8 4 8-4-3-6-5 4-5-4z" fill="#2F7A4C"/><g fill="#E2533B"><circle cx="18" cy="24" r="1.5"/><circle cx="26" cy="22" r="1.5"/><circle cx="31" cy="28" r="1.5"/><circle cx="22" cy="31" r="1.5"/><circle cx="26" cy="37" r="1.5"/></g></symbol>
+    <!-- 매화(다자이후) -->
+    <symbol id="plum" viewBox="0 0 40 40"><g fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="30.5" cy="16.6" r="7"/><circle cx="26.5" cy="29" r="7"/><circle cx="13.5" cy="29" r="7"/><circle cx="9.5" cy="16.6" r="7"/></g><circle cx="20" cy="20" r="4" style="fill:var(--bg,#FBFAF6)"/></symbol>
+    <symbol id="burst8" viewBox="0 0 100 100"><polygon points="50.0,1.0 58.4,29.7 84.6,15.4 70.3,41.6 99.0,50.0 70.3,58.4 84.6,84.6 58.4,70.3 50.0,99.0 41.6,70.3 15.4,84.6 29.7,58.4 1.0,50.0 29.7,41.6 15.4,15.4 41.6,29.7" fill="currentColor"/></symbol>
+    <!-- 표지 일러스트 블록들 -->
+    <symbol id="blk-waves" viewBox="0 0 100 100"><rect width="100" height="100" fill="#FBFAF6"/><g fill="none" stroke="#2F7A4C" stroke-width="7" stroke-linecap="round"><path d="M10 34q10-12 20 0t20 0 20 0 20 0"/><path d="M10 54q10-12 20 0t20 0 20 0 20 0"/><path d="M10 74q10-12 20 0t20 0 20 0 20 0"/></g></symbol>
+    <symbol id="blk-plum" viewBox="0 0 100 100"><rect width="100" height="100" fill="#E2533B"/><use href="#plum" x="18" y="18" width="64" height="64" style="color:#EBC03F;--bg:#E2533B"/></symbol>
+    <symbol id="blk-onsen" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2557B3"/><path d="M22 58a28 22 0 0 0 56 0" fill="none" stroke="#FBFAF6" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="#FBFAF6" stroke-width="6" stroke-linecap="round"><path d="M36 50c-6-6 6-10 0-18s4-12 0-16"/><path d="M50 50c-6-6 6-10 0-18s4-12 0-16"/><path d="M64 50c-6-6 6-10 0-18s4-12 0-16"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><b>FUKUOKA<span>福岡</span></b><small>2026.12.12 – 12.15</small></div>
+    <nav class="chips" id="chips" aria-label="페이지 이동"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="strip" id="strip">
+
+<!-- ===== COVER ===== -->
+<section class="panel cover" id="cover" data-label="표지" style="--c:var(--olive)">
+  <h1 class="big">FUKU<br>OKA</h1>
+  <div class="cover-meta"><span>Winter Trip<br>with Mom!</span><span>2026<br>Dec 12–15</span></div>
+  <svg class="illo" viewBox="0 0 300 300" role="img" aria-label="후쿠오카 타워, 하카타만 물결, 다자이후 매화, 온천을 도형으로 표현한 그림">
+    <rect width="300" height="200" fill="#5DB1AF"/>
+    <circle cx="222" cy="72" r="36" fill="#EBC03F"/>
+    <path d="M0 176q19-14 38 0t38 0 38 0 38 0 38 0 38 0 38 0 38 0V200H0z" fill="#FBFAF6" opacity=".55"/>
+    <rect x="117" y="10" width="5" height="36" fill="#E2533B"/>
+    <polygon points="108,46 131,46 142,190 97,190" fill="#E2533B"/>
+    <rect x="101" y="80" width="37" height="11" fill="#4B491B"/>
+    <g stroke="#FBFAF6" stroke-width="2.5" opacity=".9"><path d="M108 110h26M106 128h29M105 146h31M103 164h34"/></g>
+    <rect x="88" y="182" width="64" height="8" fill="#E2533B"/>
+    <use href="#blk-waves" x="0" y="200" width="100" height="100"/>
+    <use href="#blk-plum" x="100" y="200" width="100" height="100"/>
+    <use href="#blk-onsen" x="200" y="200" width="100" height="100"/>
+  </svg>
+</section>
+
+<!-- ===== TICKET / OVERVIEW ===== -->
+<section class="panel ticket" id="plan" data-label="한눈에" style="--c:var(--olive)">
+  <div class="serial"><span>BOARDING PASS · 엄마랑 둘이서</span><b>2026FUK 000001</b></div>
+  <div class="route">
+    <div><h2>ICN<br>→FUK</h2><small>12.12 SAT 14:25 → 15:55</small></div>
+    <div class="star" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon fill="#4B491B" points="50.0,1.0 60.8,16.7 78.8,10.4 78.3,29.4 96.6,34.9 85.0,50.0 96.6,65.1 78.3,70.6 78.8,89.6 60.8,83.3 50.0,99.0 39.2,83.3 21.2,89.6 21.7,70.6 3.4,65.1 15.0,50.0 3.4,34.9 21.7,29.4 21.2,10.4 39.2,16.7"/></svg><span>3박<br>4일</span></div>
+  </div>
+  <nav class="tdays">
+    <a href="#day1" data-go="day1"><span class="t" style="--b:var(--red);--f:#fff">1</span><span><strong>12.12 토 · 도착, 하카타의 밤</strong><small>모츠나베 · 하카타역 크리스마스 마켓</small></span></a>
+    <a href="#day2" data-go="day2"><span class="t" style="--b:var(--green);--f:var(--mustard)">2</span><span><strong>12.13 일 · 다자이후와 텐진</strong><small>텐만구 · 규카츠 · 라멘 · 나카스 야타이</small></span></a>
+    <a href="#day3" data-go="day3"><span class="t" style="--b:var(--teal);--f:var(--olive)">3</span><span><strong>12.14 월 · 하카타 산책 후 온천</strong><small>구시다 신사 · 멘타이쥬 · 직행버스 · 가이세키</small></span></a>
+    <a href="#day4" data-go="day4"><span class="t" style="--b:var(--olive);--f:var(--mustard)">4</span><span><strong>12.15 화 · 느긋한 아침, 귀국</strong><small>아침 온천 · 직행버스 · 하카타역 점심</small></span></a>
+  </nav>
+  <hr class="perf">
+  <dl class="stub">
+    <dt>RETURN</dt><dd>12.15 TUE 17:00 FUK → 18:35 ICN</dd>
+    <dt>HOTEL</dt><dd>Sutton Hotel Hakata City · 2박</dd>
+    <dt>RYOKAN</dt><dd>난스이가쿠 <span class="jp">楠水閣</span> · 1박 · 16:00 체크인</dd>
+    <dt>MOVE</dt><dd>하카타 ↔ 료칸 앞 직행버스 (갈아타기 없음, 약 1시간)</dd>
+  </dl>
+</section>
+
+<!-- ===== DAY 1 ===== -->
+<section class="panel" id="day1" data-label="DAY 1" data-date="2026-12-12" style="--c:var(--red)">
+  <header class="dayhead">
+    <h2 class="daytitle" aria-label="DAY 1"><span style="--b:var(--mustard);--f:var(--red)">D</span><span style="--b:var(--red);--f:var(--mustard)">A</span><span style="--b:var(--teal);--f:var(--olive)">Y</span><span style="--b:var(--green);--f:var(--mustard)">1</span></h2>
+    <p><small>12.12 SAT</small>도착, 하카타의 밤</p>
+  </header>
+  <ol class="sched">
+    <li><time>14:25</time><div class="what"><b>인천 출발</b><small>후쿠오카 공항 국제선 15:55 도착</small></div></li>
+    <li><time>16:00</time><div class="what"><b>입국 심사 · 세관</b><small>Visit Japan Web QR을 미리 캡처해 두면 빨라요. 1시간 정도 잡기.</small></div></li>
+    <li><time>17:00</time><div class="what"><b>공항 → 하카타역</b><small>국제선 6·7번 승강장에서 니시테츠 직행버스. 하카타역 지쿠시구치(筑紫口)에서 내려요.</small>
+      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 20분 · <em>¥380</em></span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=福岡空港国際線ターミナル">지도 ↗</a></div></div></li>
+    <li><time>17:40</time><div class="what"><b>호텔 체크인</b><span class="jp">サットンホテル博多シティ</span><small>하카타역에서 걸어서 이동</small>
+      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sutton+Hotel+Hakata+City">지도 ↗</a></div></div></li>
+    <li class="meal"><time>18:30</time><div class="what"><b>저녁 · 모츠나베</b><span class="jp">もつ鍋</span><small>하카타역 주변 모츠나베 전문점. 토요일 저녁이라 <b>예약 추천</b>.</small>
+      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=もつ鍋+博多駅">가게 찾기 ↗</a></div></div></li>
+    <li><time>20:00</time><div class="what"><b>하카타역 광장 산책</b><small>JR하카타시티 앞 크리스마스 마켓·일루미네이션. 올해 개최 여부 확인 필요.</small></div></li>
+  </ol>
+  <p class="note">첫날은 이동만으로도 피곤해요. 저녁 먹고 일찍 쉬기.</p>
+</section>
+
+<!-- ===== DAY 2 ===== -->
+<section class="panel" id="day2" data-label="DAY 2" data-date="2026-12-13" style="--c:var(--green)">
+  <header class="dayhead">
+    <h2 class="daytitle" aria-label="DAY 2"><span style="--b:var(--green);--f:var(--mustard)">D</span><span style="--b:var(--mustard);--f:var(--green)">A</span><span style="--b:var(--red);--f:#fff">Y</span><span style="--b:var(--teal);--f:var(--olive)">2</span></h2>
+    <p><small>12.13 SUN</small>다자이후와 텐진</p>
+  </header>
+  <ol class="sched">
+    <li><time>09:30</time><div class="what"><b>하카타 → 다자이후</b><small>하카타 버스터미널 1층 11번 승강장, 직행버스 ‘타비토(旅人)’</small>
+      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 40분 · <em>¥780</em></span></div></div></li>
+    <li><time>10:15</time><div class="what"><b>다자이후 텐만구</b><span class="jp">太宰府天満宮</span><small>참배길에서 우메가에모치(매화떡) 하나씩. 구마 겐고가 설계한 스타벅스도 이 길에 있어요.</small>
+      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=太宰府天満宮">지도 ↗</a></div></div></li>
+    <li><time>12:30</time><div class="what"><b>다자이후 → 텐진</b><small>니시테츠 다자이후역 → 후츠카이치 환승 → 니시테츠 후쿠오카(텐진)</small>
+      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-train"/></svg>약 30분 · <em>¥480</em></span></div></div></li>
+    <li class="meal"><time>13:15</time><div class="what"><b>점심 · 규카츠</b><span class="jp">牛かつ</span><small>겉만 튀긴 소고기를 작은 돌판에 직접 구워 먹어요. 텐진·하카타 지점 위치와 대기 시간 확인 필요.</small>
+      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=牛かつ+天神">가게 찾기 ↗</a></div></div></li>
+    <li><time>15:00</time><div class="what"><b>오호리 공원 또는 텐진 쇼핑</b><span class="jp">大濠公園</span><small>엄마 컨디션 보고 고르기. 공원은 지하철로 텐진에서 두 정거장.</small>
+      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-sub"/></svg>약 4분 · <em>¥210</em></span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=大濠公園">지도 ↗</a></div></div></li>
+    <li class="meal"><time>18:30</time><div class="what"><b>저녁 · 돈코츠 라멘</b><span class="jp">豚骨ラーメン</span><small>이번 여행 라멘은 이번 한 번만. 이치란 본점(나카스) 또는 신신(텐진).</small>
+      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=一蘭+本社総本店">이치란 본점 ↗</a><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ShinShin+天神本店">신신 텐진 ↗</a></div></div></li>
+    <li><time>20:00</time><div class="what"><b>나카스 강변 야타이 구경</b><span class="jp">中洲屋台</span><small>배는 부르니 닭껍질 꼬치나 오뎅 정도만. 끝나면 택시로 호텔까지.</small></div></li>
+  </ol>
+</section>
+
+<!-- ===== DAY 3 ===== -->
+<section class="panel" id="day3" data-label="DAY 3" data-date="2026-12-14" style="--c:var(--teal-ink)">
+  <header class="dayhead">
+    <h2 class="daytitle" aria-label="DAY 3"><span style="--b:var(--teal);--f:var(--olive)">D</span><span style="--b:var(--green);--f:#fff">A</span><span style="--b:var(--mustard);--f:var(--red)">Y</span><span style="--b:var(--red);--f:var(--mustard)">3</span></h2>
+    <p><small>12.14 MON</small>하카타 산책 후 온천</p>
+  </header>
+  <ol class="sched">
+    <li><time>10:00</time><div class="what"><b>호텔 체크아웃</b><small>큰 짐은 프런트에 맡기고 가볍게 출발</small></div></li>
+    <li><time>10:30</time><div class="what"><b>구시다 신사 · 가와바타 상점가</b><span class="jp">櫛田神社</span><small>하카타 기온 야마카사 축제의 장식 가마를 볼 수 있어요. 호텔에서 걸어서 15분 정도.</small>
+      <div class="row"><span class="ride">도보</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=櫛田神社+博多">지도 ↗</a></div></div></li>
+    <li class="meal"><time>11:30</time><div class="what"><b>점심 · 멘타이쥬</b><span class="jp">元祖博多めんたい重</span><small>명란을 통째로 올린 덮밥. 줄이 길 수 있어 오픈 무렵이 좋아요.</small>
+      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=元祖博多めんたい重">지도 ↗</a></div></div></li>
+    <li><time>12:30</time><div class="what"><b>하카타역 카페 · 기념품</b><small>12월은 아마오우 딸기 제철. 하카타 한큐 지하 디저트 코너 추천. 호텔에서 짐 찾기.</small></div></li>
+    <li><time>13:30</time><div class="what"><b>하카타 → 료칸 앞 직행버스</b><span class="jp">楠水閣前</span><small>하카타 버스터미널 <b>3층 33번</b> 승강장, JR큐슈버스 노가타선. 료칸 바로 앞 정류장에 <b>14:29 도착</b>, 갈아탈 필요 없어요.</small>
+      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 60분 · <em>¥1,070</em></span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多バスターミナル">지도 ↗</a></div></div></li>
+    <li><time>14:30</time><div class="what"><b>료칸 도착 · 짐 맡기기</b><small>체크인(16:00) 전이라 짐을 맡기고 로비에서 쉬거나, 일찍 체크인되는지 미리 물어보기.</small></div></li>
+    <li><time>16:00</time><div class="what"><b>난스이가쿠 체크인</b><span class="jp">楠水閣</span><small>온천 먼저, 저녁은 료칸 가이세키. 석식 시간은 체크인할 때 확인.</small>
+      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=楠水閣+宮若">지도 ↗</a></div></div></li>
+  </ol>
+  <div class="box" style="--c:var(--teal-ink)"><b>버스 탈 때 확인</b><br>같은 노선이라도 종점이 <b>山の神</b>인 버스는 료칸까지 가지 않아요. 13:30을 놓치면 다음 버스는 16:20 출발, 17:29 도착이에요.</div>
+</section>
+
+<!-- ===== DAY 4 ===== -->
+<section class="panel" id="day4" data-label="DAY 4" data-date="2026-12-15" style="--c:var(--mustard-ink)">
+  <header class="dayhead">
+    <h2 class="daytitle" aria-label="DAY 4"><span style="--b:var(--red);--f:var(--mustard)">D</span><span style="--b:var(--teal);--f:var(--olive)">A</span><span style="--b:var(--olive);--f:var(--mustard)">Y</span><span style="--b:var(--mustard);--f:var(--green)">4</span></h2>
+    <p><small>12.15 TUE</small>느긋한 아침, 귀국</p>
+  </header>
+  <ol class="sched">
+    <li><time>07:30</time><div class="what"><b>아침 온천 · 조식</b><small>짐은 전날 밤에 미리 싸 두기</small></div></li>
+    <li><time>10:00</time><div class="what"><b>체크아웃</b><small>료칸 바로 앞 ‘楠水閣前’ 정류장으로</small></div></li>
+    <li><time>10:19</time><div class="what"><b>료칸 앞 → 하카타 직행버스</b><span class="jp">楠水閣前</span><small>JR큐슈버스 노가타선. 하카타 버스터미널 1층에 <b>11:27 도착</b>, 갈아탈 필요 없어요. 도착하면 캐리어는 코인로커에.</small>
+      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 70분 · <em>¥1,070</em></span></div></div></li>
+    <li class="meal"><time>11:45</time><div class="what"><b>점심 · 미즈타키</b><span class="jp">水炊き</span><small>맑은 닭 육수 전골이라 엄마 입맛에 잘 맞을 거예요. 규카츠를 한 번 더 먹어도 좋아요.</small>
+      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=水炊き+博多駅">가게 찾기 ↗</a></div></div></li>
+    <li><time>12:45</time><div class="what"><b>마지막 기념품</b><small>명란, 하카타 토리몬, 아마오우 딸기 과자. 면세 받을 물건은 영수증을 꼭 챙기기.</small></div></li>
+    <li><time>13:45</time><div class="what"><b>하카타역 → 공항 국제선</b><small>하카타역 지쿠시구치(筑紫口)에서 국제선 직행버스</small>
+      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 20분 · <em>¥380</em></span></div></div></li>
+    <li><time>14:15</time><div class="what"><b>면세 환급 → 체크인</b><small>체크인 <b>전에</b> 세관 키오스크에서 면세품과 영수증 확인. 면세품은 부치는 짐에 넣지 않기.</small></div></li>
+    <li><time>17:00</time><div class="what"><b>후쿠오카 출발</b><small>18:35 인천 도착</small></div></li>
+  </ol>
+  <p class="note"><b>10:19 버스를 놓치면</b> 다음 버스는 12:19 출발, 13:27 하카타 도착이에요. 이때는 점심을 건너뛰고 바로 공항버스로 갈아타세요. 짐이 많으면 료칸에서 공항까지 택시(차로 약 40분, 요금 확인 필요)도 방법이에요.</p>
+</section>
+
+<!-- ===== MAP ===== -->
+<section class="panel" id="map" data-label="지도" style="--c:var(--cobalt)">
+  <h2 class="ttl">FUKUOKA<br>MAP</h2>
+  <div class="mapcard">
+    <svg viewBox="0 0 340 300" role="img" aria-label="후쿠오카 여행 동선 개념도: 공항, 하카타, 다자이후, 텐진, 오호리 공원, 나카스, 난스이가쿠">
+      <rect width="340" height="300" fill="#FBFAF6"/>
+      <path d="M0 0H232C214 26 184 54 150 82C122 106 88 112 56 108C30 105 12 112 0 120Z" fill="#DCEEF6"/>
+      <text x="52" y="58" fill="#2557B3" style="font:700 13px var(--f-jp)">博多湾</text>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <path d="M206 147L156 140" stroke="#E2533B"/>
+        <path d="M154 146Q186 200 214 250" stroke="#2F7A4C"/>
+        <path d="M212 252Q140 226 92 148" stroke="#2F7A4C"/>
+        <path d="M90 146L50 156" stroke="#2F7A4C"/>
+        <path d="M92 142L122 137L154 142" stroke="#2F7A4C" stroke-dasharray="1 7"/>
+        <path d="M154 138L122 133" stroke="#5DB1AF" stroke-dasharray="1 7"/>
+        <path d="M160 146Q250 120 290 56" stroke="#5DB1AF"/>
+        <path d="M286 50Q236 70 158 138" stroke="#EBC03F"/>
+        <path d="M156 150Q182 162 206 153" stroke="#EBC03F"/>
+      </g>
+      <g style="font:700 11px var(--f-head)">
+        <rect x="214" y="122" width="34" height="19" fill="#A6D8EE"/><text x="220" y="135.5" fill="#2557B3">공항</text>
+        <rect x="124" y="158" width="74" height="19" fill="#A6D8EE"/><text x="130" y="171.5" fill="#2557B3">하카타·호텔</text>
+        <rect x="226" y="244" width="58" height="19" fill="#A6D8EE"/><text x="232" y="257.5" fill="#2557B3">다자이후</text>
+        <rect x="72" y="160" width="34" height="19" fill="#A6D8EE"/><text x="78" y="173.5" fill="#2557B3">텐진</text>
+        <rect x="8" y="126" width="68" height="19" fill="#A6D8EE"/><text x="14" y="139.5" fill="#2557B3">오호리 공원</text>
+        <rect x="100" y="108" width="44" height="19" fill="#A6D8EE"/><text x="106" y="121.5" fill="#2557B3">나카스</text>
+        <rect x="204" y="40" width="68" height="19" fill="#A6D8EE"/><text x="210" y="53.5" fill="#2557B3">난스이가쿠</text>
+      </g>
+      <g style="font:600 10px var(--f-mono)" text-anchor="middle">
+        <circle cx="206" cy="150" r="9" fill="#E2533B"/><text x="206" y="153.5" fill="#fff">1</text>
+        <circle cx="156" cy="142" r="9" fill="#E2533B"/><text x="156" y="145.5" fill="#fff">2</text>
+        <circle cx="214" cy="251" r="9" fill="#E2533B"/><text x="214" y="254.5" fill="#fff">3</text>
+        <circle cx="92" cy="145" r="9" fill="#E2533B"/><text x="92" y="148.5" fill="#fff">4</text>
+        <circle cx="50" cy="156" r="9" fill="#E2533B"/><text x="50" y="159.5" fill="#fff">5</text>
+        <circle cx="122" cy="136" r="9" fill="#E2533B"/><text x="122" y="139.5" fill="#fff">6</text>
+        <circle cx="288" cy="50" r="9" fill="#E2533B"/><text x="288" y="53.5" fill="#fff">7</text>
+      </g>
+      <text x="10" y="290" fill="#6A6752" style="font:500 9.5px var(--f-mono)">개념도 · 실제 축척 아님</text>
+    </svg>
+  </div>
+  <div class="legend">
+    <span style="--c:var(--red)"><i></i>DAY 1</span>
+    <span style="--c:var(--green)"><i></i>DAY 2</span>
+    <span style="--c:var(--teal)"><i></i>DAY 3</span>
+    <span style="--c:var(--mustard)"><i></i>DAY 4</span>
+    <span class="muted" style="font-weight:500">점선은 도보 · 료칸은 왕복 직행버스</span>
+  </div>
+  <ol class="spots">
+    <li><i>1</i>후쿠오카 공항 국제선</li>
+    <li><i>2</i>하카타역 · 호텔</li>
+    <li><i>3</i>다자이후 텐만구</li>
+    <li><i>4</i>텐진</li>
+    <li><i>5</i>오호리 공원</li>
+    <li><i>6</i>나카스 · 구시다 신사</li>
+    <li><i>7</i>난스이가쿠 료칸</li>
+  </ol>
+</section>
+
+<!-- ===== FARE ===== -->
+<section class="panel" id="fare" data-label="교통비" style="--c:var(--cobalt)">
+  <div class="bubbles" aria-label="교통비"><span>교</span><span class="fill">통</span><span>비</span></div>
+  <div class="eyebrow" style="margin-top:4px;line-height:1.5">IC 카드 · 성인 1인 편도<br>2026.11.18 조회</div>
+  <ol class="legs">
+    <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--red);--f:#fff">D1</span>공항 국제선 → 하카타역</strong><small>니시테츠 직행버스</small></span><span class="yen">¥380</span></li>
+    <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--green);--f:#fff">D2</span>하카타 → 다자이후</strong><small>직행버스 ‘타비토’</small></span><span class="yen">¥780</span></li>
+    <li><span class="ic"><svg aria-hidden="true"><use href="#i-train"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--green);--f:#fff">D2</span>다자이후 → 텐진</strong><small>니시테츠 전철, 후츠카이치 환승</small></span><span class="yen">¥480</span></li>
+    <li><span class="ic"><svg aria-hidden="true"><use href="#i-sub"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--green);--f:#fff">D2</span>텐진 → 오호리 공원</strong><small>지하철 공항선</small></span><span class="yen">¥210</span></li>
+    <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--teal);--f:var(--olive)">D3</span>하카타 → 료칸 앞</strong><small>JR큐슈버스 노가타선 직행</small></span><span class="yen">¥1,070</span></li>
+    <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--mustard);--f:var(--olive)">D4</span>료칸 앞 → 하카타</strong><small>JR큐슈버스 노가타선 직행</small></span><span class="yen">¥1,070</span></li>
+    <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--mustard);--f:var(--olive)">D4</span>하카타역 → 공항 국제선</strong><small>니시테츠 직행버스</small></span><span class="yen">¥380</span></li>
+  </ol>
+  <div class="total"><span>합계 · 택시 제외</span><span><b>¥4,370</b><small>2인 ¥8,740</small></span></div>
+  <p class="note">버스는 현금으로 내면 20엔씩 더 비싸요(공항버스 ¥400, 타비토 ¥800). 2일차 저녁 이동과 야타이 뒤 택시비는 빠져 있어요. 료칸 버스 요금은 하카타→료칸 방향으로 조회한 금액이고, 돌아오는 방향도 같을 것으로 봤어요. 종점이 山の神인 버스는 료칸까지 가지 않아요.</p>
+  <div class="box" style="--c:var(--cobalt)"><b>IC 카드 하나면 끝</b><br>지하철·버스·JR 모두 교통 IC 카드(모바일 스이카 등)로 탈 수 있어요. 잔액이 모자라면 내릴 때 정산기에서 충전하면 됩니다.</div>
+</section>
+
+<!-- ===== FOOD ===== -->
+<section class="panel" id="food" data-label="먹거리" style="--c:var(--red)">
+  <h2 class="ttl">FUKUOKA<br>FOODS</h2>
+  <div class="foods">
+    <div class="food"><div class="ft" style="--b:var(--mustard)"><svg aria-hidden="true"><use href="#f-pot"/></svg></div><strong>모츠나베</strong><span class="jp">もつ鍋</span><small>곱창·양배추·부추 전골</small><span class="when">DAY 1 저녁</span></div>
+    <div class="food"><div class="ft" style="--b:var(--red)"><svg aria-hidden="true"><use href="#f-mochi"/></svg></div><strong>우메가에모치</strong><span class="jp">梅ヶ枝餅</span><small>다자이후의 따뜻한 팥떡</small><span class="when">DAY 2 오전</span></div>
+    <div class="food"><div class="ft" style="--b:var(--teal)"><svg aria-hidden="true"><use href="#f-katsu"/></svg></div><strong>규카츠</strong><span class="jp">牛かつ</span><small>돌판에 구워 먹는 소고기 커틀릿</small><span class="when">DAY 2 점심</span></div>
+    <div class="food"><div class="ft" style="--b:var(--mustard)"><svg aria-hidden="true"><use href="#f-bowl"/></svg></div><strong>돈코츠 라멘</strong><span class="jp">豚骨ラーメン</span><small>이번 여행 라멘은 딱 한 번</small><span class="when">DAY 2 저녁</span></div>
+    <div class="food"><div class="ft" style="--b:var(--sky)"><svg aria-hidden="true"><use href="#f-skewer"/></svg></div><strong>야타이</strong><span class="jp">屋台</span><small>강변 포장마차, 꼬치 정도만</small><span class="when">DAY 2 밤</span></div>
+    <div class="food"><div class="ft" style="--b:var(--teal)"><svg aria-hidden="true"><use href="#f-mentai"/></svg></div><strong>멘타이쥬</strong><span class="jp">めんたい重</span><small>명란을 통째로 올린 덮밥</small><span class="when">DAY 3 점심</span></div>
+    <div class="food"><div class="ft" style="--b:var(--sky)"><svg aria-hidden="true"><use href="#f-tray"/></svg></div><strong>료칸 가이세키</strong><span class="jp">会席料理</span><small>료칸 저녁 코스 요리</small><span class="when">DAY 3 저녁</span></div>
+    <div class="food"><div class="ft" style="--b:var(--red)"><svg aria-hidden="true"><use href="#f-pot"/></svg></div><strong>미즈타키</strong><span class="jp">水炊き</span><small>맑은 닭 육수 전골</small><span class="when">DAY 4 점심</span></div>
+  </div>
+  <div class="berry"><svg aria-hidden="true"><use href="#f-berry"/></svg><div><b>12월 제철 · 아마오우 딸기</b><span>후쿠오카 딸기 품종이에요. 디저트, 찹쌀떡, 과자로 기념품 사기 좋아요.</span></div></div>
+</section>
+
+<!-- ===== TIP ===== -->
+<section class="panel" id="tip" data-label="여행 팁" style="--c:var(--teal)">
+  <h2 class="ttl">FUKUOKA<br>TIP</h2>
+  <ul class="facts">
+    <li><b>날씨</b><span>5–12°C (12월 평년). 가벼운 코트에 목도리.</span></li>
+    <li><b>해 지는 시간</b><span>17:15 무렵. 야외 일정은 오후 4시 전에.</span></li>
+    <li><b>전압</b><span>100V · A타입. 돼지코 어댑터 챙기기.</span></li>
+    <li><b>현금</b><span>야타이, 작은 가게, 료칸 추가 요금은 현금이 편해요.</span></li>
+    <li><b>교통</b><span>IC 카드 하나로 지하철·버스·JR 모두 탈 수 있어요.</span></li>
+  </ul>
+  <div class="eyebrow">일본어 한마디</div>
+  <div class="phr">
+    <div><span class="ja">すみません</span><span class="ko">저기요 / 실례합니다</span><span class="rd">스미마셍</span></div>
+    <div><span class="ja">これください</span><span class="ko">이거 주세요</span><span class="rd">코레 쿠다사이</span></div>
+    <div><span class="ja">二人です</span><span class="ko">두 명이에요</span><span class="rd">후타리 데스</span></div>
+    <div><span class="ja">お会計お願いします</span><span class="ko">계산해 주세요</span><span class="rd">오카이케 오네가이시마스</span></div>
+    <div><span class="ja">免税できますか</span><span class="ko">면세 되나요?</span><span class="rd">멘제 데키마스카</span></div>
+  </div>
+</section>
+
+<!-- ===== CHECK ===== -->
+<section class="panel" id="check" data-label="출국 전 체크" style="--c:var(--cobalt)">
+  <div class="band"><span class="serial">BEFORE YOU GO · 2026FUK 000002</span><h2>출국 전 체크</h2></div>
+  <div class="progress" aria-live="polite"><div><i id="prog"></i></div><span id="progtxt">0 / 8</span></div>
+  <div class="checks" id="checks">
+    <label><input type="checkbox" id="c-vjw"><span><b>Visit Japan Web 등록</b><small>나 + 엄마(동반 가족). 입국 심사·세관 QR을 미리 캡처해 두기.</small></span></label>
+    <label><input type="checkbox" id="c-ryokan"><span><b>료칸에 도착 시간 알리기</b><small>12/14 14:29 버스로 도착 예정. 짐 보관·얼리 체크인 가능한지, 석식 시간도 같이 물어보기. <span class="tel">+81-949-54-0123</span></small></span></label>
+    <label><input type="checkbox" id="c-motsu"><span><b>12/12 토요일 저녁 모츠나베 예약</b></span></label>
+    <label><input type="checkbox" id="c-ic"><span><b>교통 IC 카드 준비</b><small>모바일 스이카 또는 현지 IC 카드</small></span></label>
+    <label><input type="checkbox" id="c-esim"><span><b>eSIM · 로밍</b></span></label>
+    <label><input type="checkbox" id="c-cash"><span><b>엔화 현금 + 해외 결제 카드</b></span></label>
+    <label><input type="checkbox" id="c-adapter"><span><b>돼지코 어댑터 (A타입)</b></span></label>
+    <label><input type="checkbox" id="c-passport"><span><b>여권 실물</b><small>면세 받으려면 살 때마다 실물 여권이 필요해요.</small></span></label>
+  </div>
+  <div class="tax">
+    <h3>2026.11.1부터 바뀐 면세</h3>
+    <ul>
+      <li>가게에서는 <b>세금 10%를 포함해 결제</b>하고, 출국할 때 돌려받아요.</li>
+      <li>대상: 세금 빼고 5,000엔 이상, 품목 상관없이 합산 가능.</li>
+      <li>공항에서 <b>체크인 전에</b> 세관 키오스크에서 물건과 영수증 확인.</li>
+      <li>면세품은 <b>부치는 짐에 넣지 말고</b> 들고 가기. 영수증 한 장의 물건 중 하나라도 빠지면 그 영수증 환급이 안 될 수 있어요.</li>
+      <li>포장 봉투를 뜯지 말라는 규정은 없어졌어요.</li>
+    </ul>
+  </div>
+  <p class="note"><b>한국 입국 면세 한도</b> 1인 US$800 · 술 2병(2L, US$400 이하) · 담배 200개비 · 향수 100ml</p>
+  <div class="qrs" id="qrs">
+    <a class="qr" target="_blank" rel="noopener" href="https://services.digital.go.jp/en/visit-japan-web/" data-qr><span class="code"></span><strong>Visit Japan Web</strong><small>입국 · 세관 QR 등록</small></a>
+    <a class="qr" target="_blank" rel="noopener" href="https://www.japan.travel/en/ca/news/changes-are-coming-to-tax-free-shopping-in-japan/" data-qr><span class="code"></span><strong>새 면세 제도</strong><small>일본정부관광국(JNTO)</small></a>
+    <a class="qr" target="_blank" rel="noopener" href="https://nansuikaku.com/access/index.html" data-qr><span class="code"></span><strong>료칸 교통 안내</strong><small>난스이가쿠 공식 홈페이지</small></a>
+    <a class="qr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=福岡空港国際線ターミナル" data-qr><span class="code"></span><strong>공항 국제선</strong><small>구글 지도</small></a>
+  </div>
+</section>
+
+<!-- ===== BYE ===== -->
+<section class="panel bye" id="bye" data-label="굿바이" style="--c:var(--olive)">
+  <h2 class="big"><span>GOOD<br>BYE</span><svg class="burst" style="color:var(--mustard)" aria-hidden="true"><use href="#burst8"/></svg></h2>
+  <div>
+    <div class="jp" style="font-size:22px;color:var(--olive)">お疲れさまでした</div>
+    <p class="muted" style="margin:6px 0 0">엄마, 같이 와 줘서 고마워요. 다음엔 유후인까지.</p>
+  </div>
+  <svg class="illo" viewBox="0 0 300 100" aria-hidden="true">
+    <use href="#blk-onsen" x="0" y="0" width="100" height="100"/>
+    <use href="#blk-waves" x="100" y="0" width="100" height="100"/>
+    <use href="#blk-plum" x="200" y="0" width="100" height="100"/>
+  </svg>
+  <div class="signoff"><svg style="color:var(--red)" aria-hidden="true"><use href="#burst8"/></svg><span>FUKU<br>OKA</span></div>
+</section>
+
+</div>
+<div class="pager"><button type="button" id="prev">← 이전</button><div class="dots" id="dots" aria-hidden="true"></div><span id="pos">1 / 12</span><button type="button" id="next">다음 →</button></div>
+<p class="hint" id="hint">← 옆으로 밀어서 넘겨요 →</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  var strip=document.getElementById('strip');
+  var panels=[].slice.call(strip.querySelectorAll('.panel'));
+  var chips=document.getElementById('chips');
+  var pos=document.getElementById('pos');
+  var prev=document.getElementById('prev'),next=document.getElementById('next');
+  var dot={cover:'var(--olive)',plan:'var(--mustard)',day1:'var(--red)',day2:'var(--green)',day3:'var(--teal)',day4:'var(--mustard)',map:'var(--sky)',fare:'var(--cobalt)',food:'var(--red)',tip:'var(--teal)',check:'var(--cobalt)',bye:'var(--olive)'};
+
+  // 오늘 날짜(일본 시간) 기준 DAY 표시
+  var jst=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
+  var todayId=null;
+  panels.forEach(function(p){ if(p.dataset.date===jst) todayId=p.id; });
+
+  panels.forEach(function(p){
+    var b=document.createElement('button');
+    b.type='button';b.className='chip';b.dataset.go=p.id;
+    b.style.setProperty('--c',dot[p.id]||'var(--olive)');
+    b.innerHTML='<i></i>'+p.dataset.label+(p.id===todayId?' <span class="today">TODAY</span>':'');
+    chips.appendChild(b);
+  });
+
+  function idx(){
+    var x=strip.scrollLeft,best=0,d=1e9;
+    panels.forEach(function(p,i){var dd=Math.abs(p.offsetLeft-x);if(dd<d){d=dd;best=i;}});
+    return best;
+  }
+  function go(id,smooth){
+    var p=document.getElementById(id); if(!p||panels.indexOf(p)<0) return;
+    strip.scrollTo({left:p.offsetLeft-(mq.matches?parseFloat(getComputedStyle(strip).paddingLeft):0),behavior:smooth?'smooth':'auto'});
+    var top=strip.getBoundingClientRect().top+window.scrollY-110;
+    if(window.scrollY>top) window.scrollTo({top:Math.max(0,top),behavior:smooth?'smooth':'auto'});
+  }
+  var dots=document.getElementById('dots');
+  panels.forEach(function(){ dots.appendChild(document.createElement('i')); });
+  var mq=window.matchMedia('(max-width:759px)');
+  function fit(){
+    if(!mq.matches){ strip.style.height=''; return; }
+    strip.style.height=panels[idx()].offsetHeight+'px';
+  }
+  var hint=document.getElementById('hint');
+  try{ if(localStorage.getItem('fuk-swiped')) hint.hidden=true; }catch(e){}
+  var endT=0;
+  strip.addEventListener('scroll',function(){ clearTimeout(endT); endT=setTimeout(function(){ fit(); if(idx()>0){ hint.hidden=true; try{localStorage.setItem('fuk-swiped','1');}catch(e){} } },140); },{passive:true});
+  window.addEventListener('resize',fit);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(function(){fit();}); panels.forEach(function(p){ro.observe(p);}); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  var raf=0;
+  function sync(){
+    var i=idx();
+    [].forEach.call(chips.children,function(c,j){
+      c.setAttribute('aria-current',j===i?'true':'false');
+      if(j===i){ chips.scrollTo({left:c.offsetLeft-chips.offsetLeft-16,behavior:'smooth'}); }
+    });
+    pos.textContent=(i+1)+' / '+panels.length;
+    [].forEach.call(dots.children,function(d,j){d.className=j===i?'on':'';});
+    prev.disabled=i===0; next.disabled=i===panels.length-1;
+    try{ history.replaceState(null,'','#'+panels[i].id); }catch(e){}
+  }
+  strip.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(sync);},{passive:true});
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-go]'); if(!t) return;
+    e.preventDefault(); go(t.dataset.go,true);
+  });
+  prev.onclick=function(){var i=idx(); if(i>0) go(panels[i-1].id,true);};
+  next.onclick=function(){var i=idx(); if(i<panels.length-1) go(panels[i+1].id,true);};
+  document.addEventListener('keydown',function(e){
+    if(e.target.closest('input')) return;
+    if(e.key==='ArrowRight') next.onclick(); else if(e.key==='ArrowLeft') prev.onclick();
+  });
+  window.addEventListener('hashchange',function(){go(location.hash.slice(1),true);});
+  var start=location.hash.slice(1)||todayId;
+  requestAnimationFrame(function(){ if(start) go(start,false); sync(); fit(); });
+
+  // 체크리스트 (이 기기에만 저장)
+  var KEY='fuk-1212-checks';
+  var saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  var boxes=[].slice.call(document.querySelectorAll('#checks input'));
+  function prog(){
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    document.getElementById('prog').style.width=(n/boxes.length*100)+'%';
+    document.getElementById('progtxt').textContent=n+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.id];
+    b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} prog();});
+  });
+  prog();
+
+  // QR 코드
+  [].forEach.call(document.querySelectorAll('[data-qr]'),function(a){
+    var box=a.querySelector('.code');
+    try{ var q=qrcode(0,'M'); q.addData(a.href); q.make(); box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true}); }
+    catch(e){ box.textContent='QR'; }
+  });
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>
