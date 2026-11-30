@@ -1,5 +1,5 @@
 // 오프라인용 서비스 워커: 한 번 열어 두면 인터넷 없이도 열림
-const CACHE = 'fuk-trip-v1';
+const CACHE = 'fuk-trip-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

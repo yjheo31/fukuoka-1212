@@ -251,6 +251,61 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .signoff{display:flex;justify-content:flex-end;align-items:center;gap:8px;font:400 34px/.9 var(--f-title);color:var(--olive);text-align:right}
 .signoff svg{width:30px;height:30px}
 
+
+/* ---------- v3: 일정 구분 · 선택 일정 ---------- */
+.kinds{display:flex;flex-wrap:wrap;gap:6px 10px;font:700 11.5px var(--f-head);color:var(--text-2)}
+.kinds span{display:flex;align-items:center;gap:5px}
+.sched .cands b{font:800 12.5px/1.45 var(--f-head)}
+.k{font-style:normal;display:inline-flex;align-items:center;font:700 10.5px/1 var(--f-head);padding:3px 5px;border-radius:2px;letter-spacing:.02em;white-space:nowrap;vertical-align:2px}
+.k.must{background:var(--olive);color:var(--paper-2)}
+.k.free{background:var(--paper-2);color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.k.opt{background-image:none;outline:1.5px dashed var(--mustard-ink);outline-offset:-1.5px;box-shadow:none}
+.sched .what>b .k{margin-right:6px}
+.sched li.meal .what>b::before{content:none}
+.sched li.meal .what>b .k.must{background:var(--red)}
+.sched li.free{background:linear-gradient(90deg,rgba(37,87,179,.06),rgba(37,87,179,0));margin:0 -8px;padding-left:8px;padding-right:8px}
+.sched li.optrow{border-top:1px dashed var(--mustard-ink)}
+.sched li.optrow+li{border-top-style:dashed;border-top-color:var(--mustard-ink)}
+.sched li.optrow time{color:var(--mustard-ink)}
+.sched .span{font:600 11px var(--f-mono);color:var(--text-2);display:block}
+.cands{list-style:none;margin:6px 0 2px;padding:0;display:flex;flex-direction:column;gap:6px}
+.cands li{display:block!important;border:0!important;padding:8px 10px!important;background:var(--paper-2);font-size:12.5px;line-height:1.45;color:var(--text-2)}
+.cands li strong{display:block;font:800 13.5px var(--f-head);color:var(--text)}
+.cands li.pick{box-shadow:inset 3px 0 0 var(--red)}
+.cands .best{white-space:nowrap;display:inline-block;font:700 10px/1 var(--f-head);background:var(--red);color:#fff;padding:3px 5px;margin-left:6px;vertical-align:2px;border-radius:2px}
+.cands a{color:var(--cobalt);font-weight:700}
+.flex{font-size:12.5px;color:var(--text-2);background:var(--paper-2);padding:10px 12px;border-left:4px solid var(--cobalt);line-height:1.5}
+.flex b{color:var(--cobalt)}
+
+.opt{border:2px dashed var(--mustard-ink);background:#F6F0DC;border-radius:3px}
+.opt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font:800 16px var(--f-head);color:var(--olive)}
+.opt>summary::-webkit-details-marker{display:none}
+.opt>summary .plus{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;background:var(--mustard);color:var(--olive);font:400 18px/1 var(--f-title);border-radius:50%;transition:transform .2s}
+.opt[open]>summary .plus{transform:rotate(45deg)}
+.opt>summary small{margin-left:auto;font:600 11.5px var(--f-mono);color:var(--mustard-ink)}
+.opt .lead{margin:0 14px 10px;font-size:12.5px;color:var(--text-2);line-height:1.5}
+.places{display:flex;flex-direction:column;gap:10px;padding:0 10px 12px}
+.place{background:var(--paper-2);display:grid;grid-template-columns:78px 1fr;gap:10px 12px;padding:10px;min-width:0}
+.place .pic{width:78px;height:78px;background:var(--b);display:grid;place-items:center}
+.place .pic svg{width:46px;height:46px}
+.place .hd{min-width:0;display:flex;flex-direction:column;gap:2px}
+.place h4{margin:0;font:800 15px/1.3 var(--f-head);color:var(--text)}
+.place .jp{font-size:11.5px;color:var(--text-2)}
+.place .one{font-size:12.5px;color:var(--text);line-height:1.45}
+.place dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:62px 1fr;gap:4px 8px;font-size:12.5px;line-height:1.45}
+.place dt{font:700 11px/1.6 var(--f-head);color:var(--text-2)}
+.place dd{margin:0;min-width:0}
+.place .unk{color:var(--red);font-weight:700}
+.place .when{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}
+.place .when span{font:700 11px/1 var(--f-head);padding:5px 7px;background:var(--sky);color:var(--cobalt);border-radius:999px}
+.place .warn{grid-column:1/-1;font-size:12px;color:var(--text);background:#FBE9E5;padding:7px 9px;line-height:1.45}
+.place .warn b{color:var(--red)}
+.place .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.place .swap{font:700 11px/1 var(--f-head);color:#fff;background:var(--cobalt);padding:4px 6px;border-radius:2px;align-self:flex-start}
+.course{margin:0 10px 12px;background:var(--paper-2);border-left:4px solid var(--green);padding:10px 12px;font-size:12.5px;line-height:1.5}
+.course b{color:var(--green)}
+@media (max-width:380px){.place{grid-template-columns:62px 1fr}.place .pic{width:62px;height:62px}.place .pic svg{width:38px;height:38px}}
+
 @media (max-width:759px){
   .panel{padding:18px 16px 20px;gap:14px}
   .band{margin:-18px -16px 0;padding:16px 16px 14px}
@@ -298,6 +353,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <symbol id="blk-waves" viewBox="0 0 100 100"><rect width="100" height="100" fill="#FBFAF6"/><g fill="none" stroke="#2F7A4C" stroke-width="7" stroke-linecap="round"><path d="M10 34q10-12 20 0t20 0 20 0 20 0"/><path d="M10 54q10-12 20 0t20 0 20 0 20 0"/><path d="M10 74q10-12 20 0t20 0 20 0 20 0"/></g></symbol>
     <symbol id="blk-plum" viewBox="0 0 100 100"><rect width="100" height="100" fill="#E2533B"/><use href="#plum" x="18" y="18" width="64" height="64" style="color:#EBC03F;--bg:#E2533B"/></symbol>
     <symbol id="blk-onsen" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2557B3"/><path d="M22 58a28 22 0 0 0 56 0" fill="none" stroke="#FBFAF6" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="#FBFAF6" stroke-width="6" stroke-linecap="round"><path d="M36 50c-6-6 6-10 0-18s4-12 0-16"/><path d="M50 50c-6-6 6-10 0-18s4-12 0-16"/><path d="M64 50c-6-6 6-10 0-18s4-12 0-16"/></g></symbol>
+
+    <!-- v3: 선택 관광지 대표 그림 -->
+    <symbol id="p-view" viewBox="0 0 48 48"><path d="M33 6a8 8 0 1 0 8 10 6.5 6.5 0 1 1-8-10z" fill="#FBFAF6"/><g fill="#4B491B"><rect x="4" y="26" width="8" height="18"/><rect x="13" y="18" width="9" height="26"/><rect x="23" y="30" width="7" height="14"/><rect x="31" y="22" width="9" height="22"/><rect x="41" y="32" width="5" height="12"/></g><g fill="#EBC03F"><rect x="16" y="22" width="2.5" height="2.5"/><rect x="16" y="28" width="2.5" height="2.5"/><rect x="34" y="26" width="2.5" height="2.5"/><rect x="34" y="32" width="2.5" height="2.5"/><rect x="7" y="30" width="2.5" height="2.5"/></g></symbol>
+    <symbol id="p-tower" viewBox="0 0 48 48"><rect x="23" y="2" width="2" height="8" fill="#FBFAF6"/><polygon points="20,10 28,10 31,42 17,42" fill="#FBFAF6"/><rect x="18" y="16" width="12" height="4" fill="#4B491B"/><path d="M4 44q5-4 10 0t10 0 10 0 10 0" stroke="#FBFAF6" stroke-width="2.5" fill="none"/></symbol>
+    <symbol id="p-bag" viewBox="0 0 48 48"><path d="M17 16v-3a7 7 0 0 1 14 0v3" stroke="#4B491B" stroke-width="3" fill="none"/><path d="M9 16h30l-2 28H11z" fill="#FBFAF6"/><circle cx="24" cy="29" r="4" fill="#E2533B"/></symbol>
+    <symbol id="p-gift" viewBox="0 0 48 48"><rect x="7" y="18" width="34" height="26" fill="#FBFAF6"/><rect x="5" y="13" width="38" height="8" fill="#4B491B"/><rect x="21" y="13" width="6" height="31" fill="#E2533B"/><path d="M24 13c-4-8-12-6-9-1 2 2 9 1 9 1zM24 13c4-8 12-6 9-1-2 2-9 1-9 1z" fill="#E2533B"/></symbol>
+    <symbol id="p-xmas" viewBox="0 0 48 48"><polygon points="24,6 34,20 29,20 37,31 31,31 40,42 8,42 17,31 11,31 19,20 14,20" fill="#FBFAF6"/><rect x="21" y="42" width="6" height="4" fill="#4B491B"/><g fill="#E2533B"><circle cx="21" cy="24" r="2"/><circle cx="28" cy="34" r="2"/><circle cx="18" cy="37" r="2"/></g><circle cx="24" cy="6" r="3" fill="#EBC03F"/></symbol>
+    <symbol id="p-lake" viewBox="0 0 48 48"><circle cx="15" cy="16" r="9" fill="#2F7A4C"/><rect x="14" y="22" width="3" height="10" fill="#4B491B"/><ellipse cx="28" cy="38" rx="17" ry="6" fill="#FBFAF6"/><path d="M18 38h8M30 36h8" stroke="#5DB1AF" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="p-castle" viewBox="0 0 48 48"><path d="M4 44l5-18h30l5 18z" fill="#FBFAF6"/><g stroke="#4B491B" stroke-width="1.6"><path d="M7 38h34M8 32h32M14 26l-2 18M24 26v18M34 26l2 18"/></g><path d="M16 26v-6h16v6" fill="#4B491B"/><path d="M13 20l11-8 11 8z" fill="#4B491B"/></symbol>
+    <symbol id="p-arcade" viewBox="0 0 48 48"><path d="M4 20q20-16 40 0v24H4z" fill="#FBFAF6"/><rect x="10" y="26" width="28" height="18" fill="#4B491B"/><g fill="#E2533B"><ellipse cx="15" cy="24" rx="3" ry="4"/><ellipse cx="24" cy="22" rx="3" ry="4"/><ellipse cx="33" cy="24" rx="3" ry="4"/></g></symbol>
+    <symbol id="p-house" viewBox="0 0 48 48"><path d="M4 22L24 8l20 14z" fill="#4B491B"/><rect x="8" y="22" width="32" height="22" fill="#FBFAF6"/><g stroke="#4B491B" stroke-width="1.6"><path d="M14 26v16M18 26v16M22 26v16M26 26v16"/></g><rect x="30" y="30" width="7" height="14" fill="#4B491B"/></symbol>
+    <symbol id="p-temple" viewBox="0 0 48 48"><path d="M2 20q22-10 44 0z" fill="#4B491B"/><rect x="9" y="20" width="30" height="5" fill="#FBFAF6"/><path d="M6 30q18-7 36 0z" fill="#4B491B"/><rect x="11" y="30" width="26" height="14" fill="#FBFAF6"/><rect x="21" y="34" width="6" height="10" fill="#E2533B"/></symbol>
+    <symbol id="p-fountain" viewBox="0 0 48 48"><path d="M24 34V12M24 14q-10 2-14 16M24 14q10 2 14 16M24 20q-5 3-7 12M24 20q5 3 7 12" stroke="#FBFAF6" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="6" y="34" width="36" height="10" rx="2" fill="#4B491B"/></symbol>
+    <symbol id="p-capsule" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#FBFAF6"/><path d="M7 24a17 17 0 0 1 34 0z" fill="#E2533B"/><rect x="7" y="22.5" width="34" height="3" fill="#4B491B"/><circle cx="24" cy="24" r="4.5" fill="#FBFAF6" stroke="#4B491B" stroke-width="2.5"/></symbol>
+    <symbol id="p-cafe" viewBox="0 0 48 48"><path d="M8 20h26v10a11 11 0 0 1-11 11h-4A11 11 0 0 1 8 30z" fill="#FBFAF6"/><path d="M34 23h4a5 5 0 0 1 0 10h-5" stroke="#FBFAF6" stroke-width="3" fill="none"/><path d="M16 15c-2-3 2-4 0-8M24 15c-2-3 2-4 0-8" stroke="#4B491B" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="p-basket" viewBox="0 0 48 48"><path d="M6 20h36l-4 22H10z" fill="#FBFAF6"/><path d="M14 20l6-12M34 20l-6-12" stroke="#4B491B" stroke-width="3" stroke-linecap="round"/><g fill="#E2533B"><circle cx="17" cy="28" r="3.5"/><circle cx="31" cy="28" r="3.5"/></g><circle cx="24" cy="34" r="3.5" fill="#EBC03F"/></symbol>
   </defs>
 </svg>
 
@@ -338,10 +409,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="star" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon fill="#4B491B" points="50.0,1.0 60.8,16.7 78.8,10.4 78.3,29.4 96.6,34.9 85.0,50.0 96.6,65.1 78.3,70.6 78.8,89.6 60.8,83.3 50.0,99.0 39.2,83.3 21.2,89.6 21.7,70.6 3.4,65.1 15.0,50.0 3.4,34.9 21.7,29.4 21.2,10.4 39.2,16.7"/></svg><span>3박<br>4일</span></div>
   </div>
   <nav class="tdays">
-    <a href="#day1" data-go="day1"><span class="t" style="--b:var(--red);--f:#fff">1</span><span><strong>12.12 토 · 도착, 하카타의 밤</strong><small>모츠나베 · 하카타역 크리스마스 마켓</small></span></a>
-    <a href="#day2" data-go="day2"><span class="t" style="--b:var(--green);--f:var(--mustard)">2</span><span><strong>12.13 일 · 다자이후와 텐진</strong><small>텐만구 · 규카츠 · 라멘 · 나카스 야타이</small></span></a>
-    <a href="#day3" data-go="day3"><span class="t" style="--b:var(--teal);--f:var(--olive)">3</span><span><strong>12.14 월 · 하카타 산책 후 온천</strong><small>구시다 신사 · 멘타이쥬 · 직행버스 · 가이세키</small></span></a>
-    <a href="#day4" data-go="day4"><span class="t" style="--b:var(--olive);--f:var(--mustard)">4</span><span><strong>12.15 화 · 느긋한 아침, 귀국</strong><small>아침 온천 · 직행버스 · 하카타역 점심</small></span></a>
+    <a href="#day1" data-go="day1"><span class="t" style="--b:var(--red);--f:#fff">1</span><span><strong>12.12 토 · 하카타 도착 &amp; 크리스마스 야경</strong><small>모츠나베 · 크리스마스 마켓 · 옥상 전망대(선택)</small></span></a>
+    <a href="#day2" data-go="day2"><span class="t" style="--b:var(--green);--f:var(--mustard)">2</span><span><strong>12.13 일 · 다자이후 &amp; 텐진 자유 쇼핑</strong><small>텐만구 · 규카츠 · 텐진 쇼핑 · 라멘 · 돈키호테</small></span></a>
+    <a href="#day3" data-go="day3"><span class="t" style="--b:var(--teal);--f:var(--olive)">3</span><span><strong>12.14 월 · 하카타 관광 &amp; 료칸</strong><small>캐널시티(선택) · 구시다 신사 · 멘타이쥬 · 가이세키</small></span></a>
+    <a href="#day4" data-go="day4"><span class="t" style="--b:var(--olive);--f:var(--mustard)">4</span><span><strong>12.15 화 · 마지막 쇼핑 &amp; 귀국</strong><small>아침 온천 · 직행버스 · 하카타역 쇼핑</small></span></a>
   </nav>
   <hr class="perf">
   <dl class="stub">
@@ -356,87 +427,253 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="panel" id="day1" data-label="DAY 1" data-date="2026-12-12" style="--c:var(--red)">
   <header class="dayhead">
     <h2 class="daytitle" aria-label="DAY 1"><span style="--b:var(--mustard);--f:var(--red)">D</span><span style="--b:var(--red);--f:var(--mustard)">A</span><span style="--b:var(--teal);--f:var(--olive)">Y</span><span style="--b:var(--green);--f:var(--mustard)">1</span></h2>
-    <p><small>12.12 SAT</small>도착, 하카타의 밤</p>
+    <p><small>12.12 SAT</small>하카타 도착 &amp; 크리스마스 야경</p>
   </header>
+  <div class="kinds"><span><i class="k must">필수</i>꼭 하는 일정</span><span><i class="k free">자유</i>시간 안에서 자유롭게</span><span><i class="k opt">선택</i>여유 있을 때만</span></div>
   <ol class="sched">
-    <li><time>14:25</time><div class="what"><b>인천 출발</b><small>후쿠오카 공항 국제선 15:55 도착</small></div></li>
-    <li><time>16:00</time><div class="what"><b>입국 심사 · 세관</b><small>Visit Japan Web QR을 미리 캡처해 두면 빨라요. 1시간 정도 잡기.</small></div></li>
-    <li><time>17:00</time><div class="what"><b>공항 → 하카타역</b><small>국제선 6·7번 승강장에서 니시테츠 직행버스. 하카타역 지쿠시구치(筑紫口)에서 내려요.</small>
-      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 20분 · <em>¥380</em></span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=福岡空港国際線ターミナル">지도 ↗</a></div></div></li>
-    <li><time>17:40</time><div class="what"><b>호텔 체크인</b><span class="jp">サットンホテル博多シティ</span><small>하카타역에서 걸어서 이동</small>
-      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sutton+Hotel+Hakata+City">지도 ↗</a></div></div></li>
-    <li class="meal"><time>18:30</time><div class="what"><b>저녁 · 모츠나베</b><span class="jp">もつ鍋</span><small>하카타역 주변 모츠나베 전문점. 토요일 저녁이라 <b>예약 추천</b>.</small>
-      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=もつ鍋+博多駅">가게 찾기 ↗</a></div></div></li>
-    <li><time>20:00</time><div class="what"><b>하카타역 광장 산책</b><small>JR하카타시티 앞 크리스마스 마켓·일루미네이션. 올해 개최 여부 확인 필요.</small></div></li>
+    <li><time>14:25</time><div class="what"><b><span class="k must">필수</span>인천 출발</b><small>후쿠오카 공항 국제선 15:55 도착</small></div></li>
+    <li><time>16:00</time><div class="what"><b><span class="k must">필수</span>입국 심사 · 세관</b><small>Visit Japan Web QR을 미리 캡처해 두면 빨라요. 1시간 정도 잡기.</small></div></li>
+    <li><time>17:00</time><div class="what"><b><span class="k must">필수</span>공항 → 하카타역</b><small>국제선 6·7번 승강장에서 니시테츠 직행버스. 하카타역 지쿠시구치(筑紫口)에서 내려요.</small><div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 20분 · <em>¥380</em></span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=福岡空港国際線ターミナル">지도 ↗</a></div></div></li>
+    <li><time>17:40</time><div class="what"><b><span class="k must">필수</span>호텔 체크인</b><span class="jp">サットンホテル博多シティ</span><small>하카타역에서 걸어서 이동</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sutton+Hotel+Hakata+City">지도 ↗</a></div></div></li>
+    <li class="meal"><time>18:30</time><div class="what"><b><span class="k must">필수</span>저녁 · 모츠나베</b><span class="jp">もつ鍋</span><small>하카타역 주변 모츠나베 전문점. 토요일 저녁이라 <b>예약 추천</b>.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=もつ鍋+博多駅">가게 찾기 ↗</a></div></div></li>
+    <li><time>20:00</time><div class="what"><b><span class="k must">필수</span>크리스마스 마켓</b><span class="jp">光の街・博多 クリスマスマーケット</span><small>하카타역 앞 광장. 토요일 12:00–23:00(라스트오더 22:45), 입장 무료. 일루미네이션은 17:00–23:00.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多駅前広場">지도 ↗</a></div></div></li>
+    <li class="optrow"><time>21:00</time><div class="what"><b><span class="k opt">선택</span>하카타역 옥상 전망대</b><span class="jp">つばめの杜ひろば</span><small>마켓 바로 뒤 역 건물(JR하카타시티) 옥상. 22:00까지 열어요. 마지막 입장 시간은 공식 표기가 없어서 21:30 전에 올라가는 걸 추천해요. 비나 강풍이면 닫힐 수 있어요.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=つばめの杜ひろば+JR博多シティ">지도 ↗</a></div></div></li>
   </ol>
-  <p class="note">첫날은 이동만으로도 피곤해요. 저녁 먹고 일찍 쉬기.</p>
+  <p class="note">첫날은 이동만으로도 피곤해요. 전망대는 엄마 컨디션이 괜찮을 때만.</p>
+  <details class="opt" data-key="d1">
+    <summary><span class="plus" aria-hidden="true">+</span>시간이 남는다면?<small>선택 4곳</small></summary>
+    <p class="lead">하카타역 건물 안이나 바로 옆이라 호텔로 돌아가기 쉬워요.</p>
+    <div class="places">
+      <article class="place">
+        <div class="pic" style="--b:var(--cobalt)" role="img" aria-label="하카타역 옥상 전망대 그림"><svg aria-hidden="true"><use href="#p-view"/></svg></div>
+        <div class="hd"><h4>하카타역 옥상 전망대</h4><span class="jp">つばめの杜ひろば (JR博多シティ 屋上)</span><p class="one" style="margin:2px 0 0">역 건물 옥상 정원에서 보는 무료 도심 야경</p></div>
+        <dl><dt>소요 시간</dt><dd>20–30분</dd><dt>가는 법</dt><dd>크리스마스 마켓에서 아뮤플라자 엘리베이터로 옥상(RF)까지. 역 건물 안이라 몇 분이면 돼요.</dd><dt>영업·요금</dt><dd>10:00–22:00 · 요금은 공식 표기가 없어요(무료 개방으로 알려짐, <span class="unk">확인 필요</span>)</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>시간이 남을 때</span><span>날씨가 좋을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 비·강풍 등 날씨가 나쁘면 닫힐 수 있어요. 마지막 입장 시간 표기가 없고, 옥상 미니열차는 운행이 끝났어요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=つばめの杜ひろば+JR博多シティ">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--red)" role="img" aria-label="KITTE 하카타 그림"><svg aria-hidden="true"><use href="#p-bag"/></svg></div>
+        <div class="hd"><h4>KITTE 하카타</h4><span class="jp">KITTE博多</span><p class="one" style="margin:2px 0 0">역과 바로 이어진 쇼핑몰. 마루이 매장과 식당가</p></div>
+        <dl><dt>소요 시간</dt><dd>30–60분</dd><dt>가는 법</dt><dd>하카타역 하카타구치(博多口) 서쪽, 역과 직결</dd><dt>영업·요금</dt><dd>하카타 마루이(1–7층) 10:00–21:00 · 9–10층 식당가 11:00–23:00 · 입장 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>비가 올 때</span><span>시간이 남을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 매장마다 영업시간이 달라요. 토요일 저녁 식당가는 붐빌 수 있어요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=KITTE博多">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--mustard)" role="img" aria-label="하카타역 마잉 그림"><svg aria-hidden="true"><use href="#p-gift"/></svg></div>
+        <div class="hd"><h4>하카타역 마잉</h4><span class="jp">博多駅マイング</span><p class="one" style="margin:2px 0 0">과자·명란·캐릭터 소품 등 기념품이 모인 역 안 상점가</p></div>
+        <dl><dt>소요 시간</dt><dd>20–40분</dd><dt>가는 법</dt><dd>JR 하카타역 1층, 역 안</dd><dt>영업·요금</dt><dd>09:00–21:00 · 마잉 요코초(식당 골목) 07:00–23:00 · 입장 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>시간이 남을 때</span><span>비가 올 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 마지막 날에도 들를 곳이라 오늘은 미리 구경만 해 두면 좋아요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多駅マイング">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--teal)" role="img" aria-label="아뮤플라자 하카타 그림"><svg aria-hidden="true"><use href="#p-bag"/></svg></div>
+        <div class="hd"><h4>아뮤플라자 하카타</h4><span class="jp">アミュプラザ博多</span><p class="one" style="margin:2px 0 0">역 건물 본관의 패션·생활 잡화 쇼핑몰</p></div>
+        <dl><dt>소요 시간</dt><dd>30–60분</dd><dt>가는 법</dt><dd>JR하카타시티 본관, 역과 직결</dd><dt>영업·요금</dt><dd>상점(지하1–8층) 10:00–20:00 · 9–10층 식당가 11:00–22:00 · 입장 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>비가 올 때</span><span>시간이 남을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 상점은 20:00에 닫아요. 저녁(18:30) 뒤에는 시간이 없으니 체크인 후 저녁 전에 잠깐 들러야 해요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=アミュプラザ博多">구글 지도 ↗</a></div>
+      </article>
+    </div>
+  </details>
 </section>
 
 <!-- ===== DAY 2 ===== -->
 <section class="panel" id="day2" data-label="DAY 2" data-date="2026-12-13" style="--c:var(--green)">
   <header class="dayhead">
     <h2 class="daytitle" aria-label="DAY 2"><span style="--b:var(--green);--f:var(--mustard)">D</span><span style="--b:var(--mustard);--f:var(--green)">A</span><span style="--b:var(--red);--f:#fff">Y</span><span style="--b:var(--teal);--f:var(--olive)">2</span></h2>
-    <p><small>12.13 SUN</small>다자이후와 텐진</p>
+    <p><small>12.13 SUN</small>다자이후 &amp; 텐진 자유 쇼핑</p>
   </header>
+  <div class="kinds"><span><i class="k must">필수</i>꼭 하는 일정</span><span><i class="k free">자유</i>시간 안에서 자유롭게</span><span><i class="k opt">선택</i>여유 있을 때만</span></div>
   <ol class="sched">
-    <li><time>09:30</time><div class="what"><b>하카타 → 다자이후</b><small>하카타 버스터미널 1층 11번 승강장, 직행버스 ‘타비토(旅人)’</small>
-      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 40분 · <em>¥780</em></span></div></div></li>
-    <li><time>10:15</time><div class="what"><b>다자이후 텐만구</b><span class="jp">太宰府天満宮</span><small>참배길에서 우메가에모치(매화떡) 하나씩. 구마 겐고가 설계한 스타벅스도 이 길에 있어요.</small>
-      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=太宰府天満宮">지도 ↗</a></div></div></li>
-    <li><time>12:30</time><div class="what"><b>다자이후 → 텐진</b><small>니시테츠 다자이후역 → 후츠카이치 환승 → 니시테츠 후쿠오카(텐진)</small>
-      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-train"/></svg>약 30분 · <em>¥480</em></span></div></div></li>
-    <li class="meal"><time>13:15</time><div class="what"><b>점심 · 규카츠</b><span class="jp">牛かつ</span><small>겉만 튀긴 소고기를 작은 돌판에 직접 구워 먹어요. 텐진·하카타 지점 위치와 대기 시간 확인 필요.</small>
-      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=牛かつ+天神">가게 찾기 ↗</a></div></div></li>
-    <li><time>15:00</time><div class="what"><b>오호리 공원 또는 텐진 쇼핑</b><span class="jp">大濠公園</span><small>엄마 컨디션 보고 고르기. 공원은 지하철로 텐진에서 두 정거장.</small>
-      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-sub"/></svg>약 4분 · <em>¥210</em></span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=大濠公園">지도 ↗</a></div></div></li>
-    <li class="meal"><time>18:30</time><div class="what"><b>저녁 · 돈코츠 라멘</b><span class="jp">豚骨ラーメン</span><small>이번 여행 라멘은 이번 한 번만. 이치란 본점(나카스) 또는 신신(텐진).</small>
-      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=一蘭+本社総本店">이치란 본점 ↗</a><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ShinShin+天神本店">신신 텐진 ↗</a></div></div></li>
-    <li><time>20:00</time><div class="what"><b>나카스 강변 야타이 구경</b><span class="jp">中洲屋台</span><small>배는 부르니 닭껍질 꼬치나 오뎅 정도만. 끝나면 택시로 호텔까지.</small></div></li>
+    <li><time>09:30</time><div class="what"><b><span class="k must">필수</span>하카타 → 다자이후</b><small>하카타 버스터미널 1층 11번 승강장, 직행버스 ‘타비토(旅人)’</small><div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 40분 · <em>¥780</em></span></div></div></li>
+    <li><time>10:15</time><div class="what"><b><span class="k must">필수</span>다자이후 텐만구</b><span class="jp">太宰府天満宮</span><small>참배길에서 우메가에모치(매화떡) 하나씩. 구마 겐고가 설계한 스타벅스도 이 길에 있어요.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=太宰府天満宮">지도 ↗</a></div></div></li>
+    <li><time>12:30</time><div class="what"><b><span class="k must">필수</span>다자이후 → 텐진</b><small>니시테츠 다자이후역 → 후츠카이치 환승 → 니시테츠 후쿠오카(텐진)</small><div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-train"/></svg>약 30분 · <em>¥480</em></span></div></div></li>
+    <li class="meal"><time>13:15</time><div class="what"><b><span class="k must">필수</span>점심 · 규카츠</b><span class="jp">牛かつ</span><small>겉만 튀긴 소고기를 작은 돌판에 구워 먹어요. 일요일이라 대기가 있을 수 있어요.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=牛かつ+天神">가게 찾기 ↗</a></div></div></li>
+    <li class="free"><time>14:00</time><div class="what"><b><span class="k free">자유</span>텐진 자유 쇼핑 · 카페</b><small>매장별 시간은 정하지 않았어요. 아래 후보 중 마음에 드는 곳을 천천히 돌고, 다리가 아프면 카페에서 쉬어 가요.</small><span class="span">14:00 – 18:30 · 4시간 30분</span><ul class="cands">
+        <li class="pick"><strong>후쿠오카 파르코 본관 8층<span class="best">우선 추천</span></strong>치이카와랜드 · 키디랜드 · 캐릭터 굿즈. 파르코 10:00–20:30.<br><b style="color:var(--red)">치이카와랜드는 출발 전 영업 여부 확인 필요</b> (파르코 공식 층별 안내에 이름이 없고, 파르코는 2027년 2월 말 영업 종료 예정). 신상품 발매일이나 붐빌 때는 입장 예약·정리권이 필요할 수 있어요. <a href="https://x.com/chiikawa_land" target="_blank" rel="noopener">공식 X ↗</a></li>
+        <li><strong>텐진 지하상가</strong>의류 · 액세서리 · 잡화 · 디저트. 상점 10:00–20:00, 카페·식당 ~21:00. 텐진역과 연결.</li>
+        <li><strong>미나텐진</strong>로프트(4층, 층은 확인 필요) · 일본 문구 · 생활 소품. 1–6층 10:00–20:00.</li>
+        <li><strong>솔라리아 플라자</strong>패션 · 잡화 · 카페. 패션층 10:00–20:00(매장마다 다름). 니시테츠 텐진역과 연결.</li>
+        <li><strong>다이묘 거리</strong>개성 있는 편집숍 · 감성 카페. 텐진역에서 걸어서 7–10분쯤(참고치).</li>
+      </ul></div></li>
+    <li class="meal"><time>18:30</time><div class="what"><b><span class="k must">필수</span>저녁 · 돈코츠 라멘</b><span class="jp">豚骨ラーメン</span><small>이번 여행 라멘은 이번 한 번만. 이치란 본점(나카스) 또는 신신(텐진).</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=一蘭+本社総本店">이치란 본점 ↗</a><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ShinShin+天神本店">신신 텐진 ↗</a></div></div></li>
+    <li><time>19:30</time><div class="what"><b><span class="k must">필수</span>나카스 강변 산책 · 야타이 구경</b><span class="jp">中洲屋台</span><small>배는 부르니 구경 위주로. 닭껍질 꼬치나 오뎅 하나 정도.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=中洲屋台">지도 ↗</a></div></div></li>
+    <li class="free"><time>20:15</time><div class="what"><b><span class="k free">자유</span>돈키호테 나카스점</b><span class="jp">ドン・キホーテ中洲店</span><small>24시간 · 연중무휴. 지하철 나카스카와바타역 4번 출구와 바로 이어져요. 21:30쯤 정리.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+中洲店">지도 ↗</a></div></div></li>
+    <li><time>21:30</time><div class="what"><b><span class="k must">필수</span>호텔로</b><small>나카스카와바타역에서 지하철 공항선 → 하카타역. 피곤하면 택시.</small><div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-sub"/></svg>약 4분 · <em>¥210</em></span></div></div></li>
   </ol>
+  <div class="flex"><b>일정이 밀리면</b> 일요일이라 식당 대기나 매장 혼잡이 있을 수 있어요. 늦어지면 자유 쇼핑 시간을 줄여서 맞추고, 라멘 줄이 길면 근처 다른 가게로 바꿔요. 돈키호테는 24시간이라 시작이 늦어져도 괜찮아요.</div>
+  <details class="opt" data-key="d2">
+    <summary><span class="plus" aria-hidden="true">+</span>시간이 남는다면?<small>선택 5곳</small></summary>
+    <p class="lead"><b>후쿠오카 타워 · 오호리 공원 · 후쿠오카 성터</b>는 텐진 자유 쇼핑 시간 일부를 대신 써야 갈 수 있어요.</p>
+    <div class="course"><b>오호리 공원 + 후쿠오카 성터 대체 코스</b><br>두 곳이 바로 붙어 있어요. 규카츠 뒤 지하철로 오호리코엔역(¥210) → 공원 한 바퀴 → 성터(무료 구역) → 아카사카역에서 지하철로 텐진. 자유 쇼핑이 2시간쯤 줄어요.</div>
+    <div class="places">
+      <article class="place">
+        <div class="pic" style="--b:var(--red)" role="img" aria-label="후쿠오카 타워 그림"><svg aria-hidden="true"><use href="#p-tower"/></svg></div>
+        <div class="hd"><span class="swap">쇼핑 시간 대체</span><h4>후쿠오카 타워</h4><span class="jp">福岡タワー</span><p class="one" style="margin:2px 0 0">전망대에서 도시와 바다 야경을 보는 높은 타워</p></div>
+        <dl><dt>소요 시간</dt><dd>1–1.5시간 (오가는 시간 별도)</dd><dt>가는 법</dt><dd>텐진 버스센터 앞 1A 승강장에서 니시테츠 버스 W1·302번 → 「福岡タワー南口」 등에서 내림, 약 15–20분. 버스 운임 <span class="unk">확인 필요</span></dd><dt>영업·요금</dt><dd>9:30–22:00 (마지막 입장 21:30, 붐비면 앞당겨짐) · 어른 1,000엔</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>날씨가 좋을 때</span><span>쇼핑 대신 관광하고 싶을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 왕복까지 2시간 넘게 걸려요. 크리스마스 일루미네이션은 11/20–12/25. 생일인 사람은 전망료 무료.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=福岡タワー">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--teal)" role="img" aria-label="오호리 공원 그림"><svg aria-hidden="true"><use href="#p-lake"/></svg></div>
+        <div class="hd"><span class="swap">쇼핑 시간 대체</span><h4>오호리 공원</h4><span class="jp">大濠公園</span><p class="one" style="margin:2px 0 0">큰 호수를 한 바퀴 도는 시민 공원 산책</p></div>
+        <dl><dt>소요 시간</dt><dd>약 1시간</dd><dt>가는 법</dt><dd>지하철 텐진 → 오호리코엔역(¥210, 두 정거장), 역에서 걸어서 약 7분</dd><dt>영업·요금</dt><dd>공식 표기 없음(보통 무료로 개방, <span class="unk">확인 필요</span>)</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>날씨가 좋을 때</span><span>쇼핑 대신 관광하고 싶을 때</span><span>체력이 충분할 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 해가 17:15쯤 지니까 오후 일찍 가요. 호수 한 바퀴는 꽤 걸어요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=大濠公園">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--olive)" role="img" aria-label="후쿠오카 성터 · 마이즈루 공원 그림"><svg aria-hidden="true"><use href="#p-castle"/></svg></div>
+        <div class="hd"><span class="swap">쇼핑 시간 대체</span><h4>후쿠오카 성터 · 마이즈루 공원</h4><span class="jp">福岡城跡・舞鶴公園</span><p class="one" style="margin:2px 0 0">돌담과 망루가 남은 성터를 걷는 역사 산책</p></div>
+        <dl><dt>소요 시간</dt><dd>40분–1시간</dd><dt>가는 법</dt><dd>오호리 공원 바로 옆. 아카사카역·오호리코엔역에서 걸어서 약 8분</dd><dt>영업·요금</dt><dd>입장 무료 · 시오미 망루 10–16시(월요일 휴관, 12/13은 일요일이라 개방) · 무카시 탐방관 9–17시 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>쇼핑 대신 관광하고 싶을 때</span><span>날씨가 좋을 때</span><span>체력이 충분할 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> <b>천수대(天守台)는 발굴 조사로 12월 말(예정)까지 올라갈 수 없어요.</b> 계단과 비탈이 있어요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=福岡城跡+舞鶴公園">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--mustard)" role="img" aria-label="다이묘 거리 그림"><svg aria-hidden="true"><use href="#p-cafe"/></svg></div>
+        <div class="hd"><h4>다이묘 거리</h4><span class="jp">大名</span><p class="one" style="margin:2px 0 0">골목마다 편집숍과 감성 카페가 있는 동네</p></div>
+        <dl><dt>소요 시간</dt><dd>1–1.5시간</dd><dt>가는 법</dt><dd>텐진역에서 걸어서 7–10분쯤(공식 수치 없음, 참고치)</dd><dt>영업·요금</dt><dd>매장마다 다름 · 입장 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>시간이 남을 때</span><span>날씨가 좋을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 일요일 인기 카페는 줄이 길 수 있어요. 골목이 많아 걷는 거리가 생각보다 길어요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=大名+福岡">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--green)" role="img" aria-label="텐진 크리스마스 마켓 그림"><svg aria-hidden="true"><use href="#p-xmas"/></svg></div>
+        <div class="hd"><h4>텐진 크리스마스 마켓</h4><span class="jp">天神 クリスマスマーケット</span><p class="one" style="margin:2px 0 0">시즌 한정 야경과 크리스마스 분위기</p></div>
+        <dl><dt>소요 시간</dt><dd>30분–1시간</dd><dt>가는 법</dt><dd>텐진에서 걸어서. 2026년 회장: 시청 서쪽 광장(토·일 12:00–23:00), 텐진중앙공원(토·일 12:00–22:00) 등</dd><dt>영업·요금</dt><dd>입장 무료 · 회장마다 기간·시간이 달라요(공식 일정 기준)</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>시간이 남을 때</span><span>날씨가 좋을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 저녁엔 붐비고 추워요. 라멘 먹기 전에 잠깐 들르는 정도가 좋아요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=福岡市役所+ふれあい広場">구글 지도 ↗</a></div>
+      </article>
+    </div>
+  </details>
 </section>
 
 <!-- ===== DAY 3 ===== -->
 <section class="panel" id="day3" data-label="DAY 3" data-date="2026-12-14" style="--c:var(--teal-ink)">
   <header class="dayhead">
     <h2 class="daytitle" aria-label="DAY 3"><span style="--b:var(--teal);--f:var(--olive)">D</span><span style="--b:var(--green);--f:#fff">A</span><span style="--b:var(--mustard);--f:var(--red)">Y</span><span style="--b:var(--red);--f:var(--mustard)">3</span></h2>
-    <p><small>12.14 MON</small>하카타 산책 후 온천</p>
+    <p><small>12.14 MON</small>하카타 관광 &amp; 료칸</p>
   </header>
+  <div class="kinds"><span><i class="k must">필수</i>꼭 하는 일정</span><span><i class="k free">자유</i>시간 안에서 자유롭게</span><span><i class="k opt">선택</i>여유 있을 때만</span></div>
   <ol class="sched">
-    <li><time>10:00</time><div class="what"><b>호텔 체크아웃</b><small>큰 짐은 프런트에 맡기고 가볍게 출발</small></div></li>
-    <li><time>10:30</time><div class="what"><b>구시다 신사 · 가와바타 상점가</b><span class="jp">櫛田神社</span><small>하카타 기온 야마카사 축제의 장식 가마를 볼 수 있어요. 호텔에서 걸어서 15분 정도.</small>
-      <div class="row"><span class="ride">도보</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=櫛田神社+博多">지도 ↗</a></div></div></li>
-    <li class="meal"><time>11:30</time><div class="what"><b>점심 · 멘타이쥬</b><span class="jp">元祖博多めんたい重</span><small>명란을 통째로 올린 덮밥. 줄이 길 수 있어 오픈 무렵이 좋아요.</small>
-      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=元祖博多めんたい重">지도 ↗</a></div></div></li>
-    <li><time>12:30</time><div class="what"><b>하카타역 카페 · 기념품</b><small>12월은 아마오우 딸기 제철. 하카타 한큐 지하 디저트 코너 추천. 호텔에서 짐 찾기.</small></div></li>
-    <li><time>13:30</time><div class="what"><b>하카타 → 료칸 앞 직행버스</b><span class="jp">楠水閣前</span><small>하카타 버스터미널 <b>3층 33번</b> 승강장, JR큐슈버스 노가타선. 료칸 바로 앞 정류장에 <b>14:29 도착</b>, 갈아탈 필요 없어요.</small>
-      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 60분 · <em>¥1,070</em></span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多バスターミナル">지도 ↗</a></div></div></li>
-    <li><time>14:30</time><div class="what"><b>료칸 도착 · 짐 맡기기</b><small>체크인(16:00) 전이라 짐을 맡기고 로비에서 쉬거나, 일찍 체크인되는지 미리 물어보기.</small></div></li>
-    <li><time>16:00</time><div class="what"><b>난스이가쿠 체크인</b><span class="jp">楠水閣</span><small>온천 먼저, 저녁은 료칸 가이세키. 석식 시간은 체크인할 때 확인.</small>
-      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=楠水閣+宮若">지도 ↗</a></div></div></li>
+    <li><time>10:00</time><div class="what"><b><span class="k must">필수</span>호텔 체크아웃</b><small>큰 짐은 프런트에 맡기고 가볍게 출발</small></div></li>
+    <li class="optrow"><time>10:15</time><div class="what"><b><span class="k opt">선택</span>캐널시티 하카타</b><span class="jp">キャナルシティ博多</span><small>산리오 갤러리 · 산큐마트(센터워크 지하 1층), 반다이남코 크로스 스토어 · 가샤폰 백화점(사우스빌 지하 1층). 매장 10:00 오픈, 분수쇼는 10시부터 매시 정각. 11:00에는 나오기.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=キャナルシティ博多">지도 ↗</a></div></div></li>
+    <li><time>11:00</time><div class="what"><b><span class="k must">필수</span>구시다 신사 · 가와바타 상점가</b><span class="jp">櫛田神社</span><small>하카타 기온 야마카사 축제의 장식 가마를 볼 수 있어요. 참배 무료.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=櫛田神社+博多">지도 ↗</a></div></div></li>
+    <li class="meal"><time>11:40</time><div class="what"><b><span class="k must">필수</span>점심 · 멘타이쥬</b><span class="jp">元祖博多めんたい重</span><small>명란을 통째로 올린 덮밥. 나카강 건너 니시나카스점, 7:00–22:30. 예약은 웹으로만 되고, 현장 대기 접수(순서 받기)도 있어요.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=元祖博多めんたい重">지도 ↗</a></div></div></li>
+    <li><time>12:45</time><div class="what"><b><span class="k must">필수</span>호텔에서 짐 찾기 → 버스터미널</b><small>하카타 버스터미널 3층 33번 승강장으로</small></div></li>
+    <li><time>13:30</time><div class="what"><b><span class="k must">필수</span>하카타 → 료칸 앞 직행버스</b><span class="jp">楠水閣前</span><small>JR큐슈버스 노가타선. 료칸 바로 앞 정류장에 <b>14:29 도착</b>, 갈아탈 필요 없어요.</small><div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 60분 · <em>¥1,070</em></span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多バスターミナル">지도 ↗</a></div></div></li>
+    <li><time>14:30</time><div class="what"><b><span class="k must">필수</span>료칸 도착 · 짐 맡기기</b><small>체크인(16:00) 전이라 짐을 맡기고 로비에서 쉬거나, 일찍 체크인되는지 미리 물어보기.</small></div></li>
+    <li><time>16:00</time><div class="what"><b><span class="k must">필수</span>난스이가쿠 체크인</b><span class="jp">楠水閣</span><small>온천 먼저, 저녁은 료칸 가이세키. 석식 시간은 체크인할 때 확인.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=楠水閣+宮若">지도 ↗</a></div></div></li>
   </ol>
-  <div class="box" style="--c:var(--teal-ink)"><b>버스 탈 때 확인</b><br>같은 노선이라도 종점이 <b>山の神</b>인 버스는 료칸까지 가지 않아요. 13:30을 놓치면 다음 버스는 16:20 출발, 17:29 도착이에요.</div>
+  <div class="box" style="--c:var(--teal-ink)"><b>13:30 버스가 최우선</b><br>멘타이쥬 대기가 길거나 시간이 빠듯하면 캐널시티는 건너뛰세요. 12:45까지 호텔에 돌아오는 게 기준이에요. 종점이 <b>山の神</b>인 버스는 료칸까지 가지 않고, 13:30을 놓치면 다음은 16:20 출발(17:29 도착)이에요.</div>
+  <details class="opt" data-key="d3">
+    <summary><span class="plus" aria-hidden="true">+</span>시간이 남는다면?<small>선택 4곳</small></summary>
+    <p class="lead">13:30 료칸 버스 때문에 <b>가까운 곳 한 곳만</b> 골라요. 네 곳 모두 12/14(월)에 열어요.</p>
+    <div class="places">
+      <article class="place">
+        <div class="pic" style="--b:var(--cobalt)" role="img" aria-label="캐널시티 하카타 그림"><svg aria-hidden="true"><use href="#p-fountain"/></svg></div>
+        <div class="hd"><h4>캐널시티 하카타</h4><span class="jp">キャナルシティ博多</span><p class="one" style="margin:2px 0 0">캐릭터 굿즈 · 가챠 · 분수쇼가 있는 대형 쇼핑몰</p></div>
+        <dl><dt>소요 시간</dt><dd>약 45분</dd><dt>가는 법</dt><dd>하카타역에서 걸어서 약 10분(공식), 지하철 구시다진자마에역에서 약 3분</dd><dt>영업·요금</dt><dd>매장 10:00–21:00 · 입장 무료 · 분수쇼 10:00부터 17:00까지 매시 정각(11/13–2/28 시간표)</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>비가 올 때</span><span>시간이 남을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 분수 연출 장치 일부가 고장이라는 공지가 있어서 예고 없이 바뀌거나 중지될 수 있어요. 쇼핑이 길어지기 쉬워요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=キャナルシティ博多">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--red)" role="img" aria-label="가와바타 상점가 그림"><svg aria-hidden="true"><use href="#p-arcade"/></svg></div>
+        <div class="hd"><h4>가와바타 상점가</h4><span class="jp">川端通商店街</span><p class="one" style="margin:2px 0 0">지붕 덮인 400m 전통 상점가에서 간식 구경</p></div>
+        <dl><dt>소요 시간</dt><dd>20–30분</dd><dt>가는 법</dt><dd>캐널시티와 하카타 리버레인 사이, 구시다 신사 근처(도보 분 수 <span class="unk">확인 필요</span>)</dd><dt>영업·요금</dt><dd>매장마다 다름 · 입장 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>비가 올 때</span><span>시간이 남을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 단팥죽 가게 ‘가와바타 젠자이 광장’은 월요일 휴무일 가능성이 높아요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=川端通商店街">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--olive)" role="img" aria-label="하카타 마치야 후루사토관 그림"><svg aria-hidden="true"><use href="#p-house"/></svg></div>
+        <div class="hd"><h4>하카타 마치야 후루사토관</h4><span class="jp">博多町家ふるさと館</span><p class="one" style="margin:2px 0 0">옛 하카타 상가 주택에서 보는 역사와 전통문화</p></div>
+        <dl><dt>소요 시간</dt><dd>약 30분</dd><dt>가는 법</dt><dd>구시다 신사 근처. 지하철 구시다진자마에역에서 걸어서 4분</dd><dt>영업·요금</dt><dd>10:00–18:00 (입관 17:30까지) · 일반 200엔 · 12/14(둘째 월요일)는 개관(넷째 월요일 휴관)</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>쇼핑 대신 관광하고 싶을 때</span><span>비가 올 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 출발 전 공식 사이트 공지를 한 번 더 확인하세요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多町家ふるさと館">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--teal)" role="img" aria-label="도초지 그림"><svg aria-hidden="true"><use href="#p-temple"/></svg></div>
+        <div class="hd"><h4>도초지</h4><span class="jp">東長寺</span><p class="one" style="margin:2px 0 0">목조 좌상 ‘후쿠오카 대불’이 있는 사찰</p></div>
+        <dl><dt>소요 시간</dt><dd>약 30분</dd><dt>가는 법</dt><dd>지하철 기온역 1번 출구 바로 앞</dd><dt>영업·요금</dt><dd>9:00–17:00 (대불전 16:45까지) · 대불·지옥극락 순례 50엔(2024년 기사 기준, <span class="unk">확인 필요</span>)</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>쇼핑 대신 관광하고 싶을 때</span><span>시간이 남을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 공식 사이트를 찾지 못해 정기 휴일과 촬영 규칙은 확인이 필요해요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=東長寺+博多">구글 지도 ↗</a></div>
+      </article>
+    </div>
+  </details>
 </section>
 
 <!-- ===== DAY 4 ===== -->
 <section class="panel" id="day4" data-label="DAY 4" data-date="2026-12-15" style="--c:var(--mustard-ink)">
   <header class="dayhead">
     <h2 class="daytitle" aria-label="DAY 4"><span style="--b:var(--red);--f:var(--mustard)">D</span><span style="--b:var(--teal);--f:var(--olive)">A</span><span style="--b:var(--olive);--f:var(--mustard)">Y</span><span style="--b:var(--mustard);--f:var(--green)">4</span></h2>
-    <p><small>12.15 TUE</small>느긋한 아침, 귀국</p>
+    <p><small>12.15 TUE</small>마지막 쇼핑 &amp; 귀국</p>
   </header>
+  <div class="kinds"><span><i class="k must">필수</i>꼭 하는 일정</span><span><i class="k free">자유</i>시간 안에서 자유롭게</span><span><i class="k opt">선택</i>여유 있을 때만</span></div>
   <ol class="sched">
-    <li><time>07:30</time><div class="what"><b>아침 온천 · 조식</b><small>짐은 전날 밤에 미리 싸 두기</small></div></li>
-    <li><time>10:00</time><div class="what"><b>체크아웃</b><small>료칸 바로 앞 ‘楠水閣前’ 정류장으로</small></div></li>
-    <li><time>10:19</time><div class="what"><b>료칸 앞 → 하카타 직행버스</b><span class="jp">楠水閣前</span><small>JR큐슈버스 노가타선. 하카타 버스터미널 1층에 <b>11:27 도착</b>, 갈아탈 필요 없어요. 도착하면 캐리어는 코인로커에.</small>
-      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 70분 · <em>¥1,070</em></span></div></div></li>
-    <li class="meal"><time>11:45</time><div class="what"><b>점심 · 미즈타키</b><span class="jp">水炊き</span><small>맑은 닭 육수 전골이라 엄마 입맛에 잘 맞을 거예요. 규카츠를 한 번 더 먹어도 좋아요.</small>
-      <div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=水炊き+博多駅">가게 찾기 ↗</a></div></div></li>
-    <li><time>12:45</time><div class="what"><b>마지막 기념품</b><small>명란, 하카타 토리몬, 아마오우 딸기 과자. 면세 받을 물건은 영수증을 꼭 챙기기.</small></div></li>
-    <li><time>13:45</time><div class="what"><b>하카타역 → 공항 국제선</b><small>하카타역 지쿠시구치(筑紫口)에서 국제선 직행버스</small>
-      <div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 20분 · <em>¥380</em></span></div></div></li>
-    <li><time>14:15</time><div class="what"><b>면세 환급 → 체크인</b><small>체크인 <b>전에</b> 세관 키오스크에서 면세품과 영수증 확인. 면세품은 부치는 짐에 넣지 않기.</small></div></li>
-    <li><time>17:00</time><div class="what"><b>후쿠오카 출발</b><small>18:35 인천 도착</small></div></li>
+    <li><time>07:30</time><div class="what"><b><span class="k must">필수</span>아침 온천 · 조식</b><small>짐은 전날 밤에 미리 싸 두기</small></div></li>
+    <li><time>10:00</time><div class="what"><b><span class="k must">필수</span>체크아웃</b><small>료칸 바로 앞 ‘楠水閣前’ 정류장으로</small></div></li>
+    <li><time>10:19</time><div class="what"><b><span class="k must">필수</span>료칸 앞 → 하카타 직행버스</b><span class="jp">楠水閣前</span><small>JR큐슈버스 노가타선. 하카타 버스터미널 1층에 <b>11:27 도착</b>, 갈아탈 필요 없어요.</small><div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 70분 · <em>¥1,070</em></span></div></div></li>
+    <li><time>11:30</time><div class="what"><b><span class="k must">필수</span>코인로커에 캐리어 보관</b><small>하카타역 일반 로커 대형 1,000엔 · 특대 1,200엔(1일, JR큐슈 공식). 역 안 정확한 위치는 확인 필요. 자리가 없으면 예약형 스마트로커 SPACER(대형 24시간 1,000엔).</small></div></li>
+    <li class="meal"><time>11:45</time><div class="what"><b><span class="k must">필수</span>점심 · 미즈타키</b><span class="jp">水炊き</span><small>맑은 닭 육수 전골이라 엄마 입맛에 잘 맞을 거예요. 규카츠를 한 번 더 먹어도 좋아요.</small><div class="row"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=水炊き+博多駅">가게 찾기 ↗</a></div></div></li>
+    <li class="free"><time>12:45</time><div class="what"><b><span class="k free">자유</span>하카타역 안 자유 쇼핑</b><small>면세 받을 물건은 영수증을 꼭 챙기고, 부치는 짐에 넣지 않기.</small><span class="span">12:45 – 13:30 · 13:30이 되면 정리 시작</span><ul class="cands">
+        <li><strong>하카타역 마잉</strong>일본 과자 · 지역 특산품 · 기념품. 역 1층, 09:00–21:00.</li>
+        <li><strong>아뮤플라자 하카타</strong>패션 · 생활 잡화. 10:00–20:00.</li>
+        <li><strong>하카타 한큐</strong>백화점 · 지하 1층 식품관. 10:00–20:00.</li>
+      </ul></div></li>
+    <li><time>13:30</time><div class="what"><b><span class="k must">필수</span>코인로커에서 짐 찾기</b></div></li>
+    <li><time>13:45</time><div class="what"><b><span class="k must">필수</span>하카타역 → 공항 국제선</b><small>하카타역 지쿠시구치(筑紫口)에서 국제선 직행버스</small><div class="row"><span class="ride"><svg aria-hidden="true"><use href="#i-bus"/></svg>약 20분 · <em>¥380</em></span></div></div></li>
+    <li><time>14:15</time><div class="what"><b><span class="k must">필수</span>공항 도착 · 면세 환급 → 체크인</b><small>체크인 <b>전에</b> 세관 키오스크에서 면세품과 영수증 확인. 면세품은 부치는 짐에 넣지 않기.</small></div></li>
+    <li><time>17:00</time><div class="what"><b><span class="k must">필수</span>후쿠오카 출발</b><small>18:35 인천 도착</small></div></li>
   </ol>
-  <p class="note"><b>10:19 버스를 놓치면</b> 다음 버스는 12:19 출발, 13:27 하카타 도착이에요. 이때는 점심을 건너뛰고 바로 공항버스로 갈아타세요. 짐이 많으면 료칸에서 공항까지 택시(차로 약 40분, 요금 확인 필요)도 방법이에요.</p>
+  <div class="box" style="--c:var(--mustard-ink)"><b>공항 도착 14:15는 고정</b><br>쇼핑이 길어져도 13:30에는 짐을 찾으러 가요. 13:45 버스를 놓치면 다음 버스를 타거나, 지하철로 공항 국내선(¥260, 약 5분)에 간 뒤 무료 셔틀(약 10분)로 국제선에 가요. 10:19 버스를 놓치면 다음은 12:19 출발(13:27 도착)이라 점심과 쇼핑을 건너뛰고 바로 공항으로 가요.</div>
+  <details class="opt" data-key="d4">
+    <summary><span class="plus" aria-hidden="true">+</span>시간이 남는다면?<small>선택 4곳</small></summary>
+    <p class="lead">공항 이동 때문에 <b>하카타역 안과 바로 옆만</b> 추천해요.</p>
+    <div class="places">
+      <article class="place">
+        <div class="pic" style="--b:var(--mustard)" role="img" aria-label="하카타역 마잉 그림"><svg aria-hidden="true"><use href="#p-gift"/></svg></div>
+        <div class="hd"><h4>하카타역 마잉</h4><span class="jp">博多駅マイング</span><p class="one" style="margin:2px 0 0">과자·명란 등 기념품을 한 번에 사기 좋은 역 안 상점가</p></div>
+        <dl><dt>소요 시간</dt><dd>20–30분</dd><dt>가는 법</dt><dd>JR 하카타역 1층, 역 안</dd><dt>영업·요금</dt><dd>09:00–21:00 · 입장 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>시간이 남을 때</span><span>비가 올 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 면세 받을 물건은 영수증을 보관하고 부치는 짐에 넣지 마세요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多駅マイング">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--red)" role="img" aria-label="하카타 데이토스 그림"><svg aria-hidden="true"><use href="#p-basket"/></svg></div>
+        <div class="hd"><h4>하카타 데이토스</h4><span class="jp">博多デイトス</span><p class="one" style="margin:2px 0 0">명란젓·히요코 과자 등 지역 특산품과 먹거리</p></div>
+        <dl><dt>소요 시간</dt><dd>20–30분</dd><dt>가는 법</dt><dd>지쿠시구치 쪽, 역과 직결. 공항버스 타는 출구와 같은 쪽이라 동선이 좋아요</dd><dt>영업·요금</dt><dd>1층 미야게몬 시장 08:00–21:00 · 매장마다 다름 · 입장 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>시간이 남을 때</span><span>비가 올 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 데이토스 공식 사이트가 열리지 않아 JR하카타시티 안내 기준이에요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多デイトス">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--cobalt)" role="img" aria-label="하카타 한큐 지하 식품관 그림"><svg aria-hidden="true"><use href="#p-gift"/></svg></div>
+        <div class="hd"><h4>하카타 한큐 지하 식품관</h4><span class="jp">博多阪急 B1</span><p class="one" style="margin:2px 0 0">디저트와 선물용 과자가 많은 백화점 식품관</p></div>
+        <dl><dt>소요 시간</dt><dd>20–30분</dd><dt>가는 법</dt><dd>하카타구치 쪽 역 건물 안</dd><dt>영업·요금</dt><dd>10:00–20:00 · 입장 무료</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>시간이 남을 때</span><span>비가 올 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 생과자는 유통기한이 짧아요. 잼·소스처럼 액체로 보는 물건은 기내 반입 규정을 확인하세요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=博多阪急">구글 지도 ↗</a></div>
+      </article>
+      <article class="place">
+        <div class="pic" style="--b:var(--teal)" role="img" aria-label="하카타역 옥상 전망대 그림"><svg aria-hidden="true"><use href="#p-view"/></svg></div>
+        <div class="hd"><h4>하카타역 옥상 전망대</h4><span class="jp">つばめの杜ひろば</span><p class="one" style="margin:2px 0 0">첫날 못 갔다면 낮에 보는 도심 전망</p></div>
+        <dl><dt>소요 시간</dt><dd>약 20분</dd><dt>가는 법</dt><dd>아뮤플라자 엘리베이터로 옥상(RF)</dd><dt>영업·요금</dt><dd>10:00–22:00 · 요금 공식 표기 없음(<span class="unk">확인 필요</span>)</dd></dl>
+        <div class="when" aria-label="추천 상황"><span>날씨가 좋을 때</span><span>시간이 남을 때</span></div>
+        <p class="warn" style="margin:0"><b>주의</b> 첫날 다녀왔다면 건너뛰세요. 날씨가 나쁘면 닫힐 수 있어요.</p>
+        <div class="acts"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=つばめの杜ひろば+JR博多シティ">구글 지도 ↗</a></div>
+      </article>
+    </div>
+  </details>
 </section>
 
 <!-- ===== MAP ===== -->
@@ -451,7 +688,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <path d="M206 147L156 140" stroke="#E2533B"/>
         <path d="M154 146Q186 200 214 250" stroke="#2F7A4C"/>
         <path d="M212 252Q140 226 92 148" stroke="#2F7A4C"/>
-        <path d="M90 146L50 156" stroke="#2F7A4C"/>
+        <path d="M90 146L50 156" stroke="#2F7A4C" stroke-dasharray="6 6"/>
         <path d="M92 142L122 137L154 142" stroke="#2F7A4C" stroke-dasharray="1 7"/>
         <path d="M154 138L122 133" stroke="#5DB1AF" stroke-dasharray="1 7"/>
         <path d="M160 146Q250 120 290 56" stroke="#5DB1AF"/>
@@ -463,7 +700,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <rect x="124" y="158" width="74" height="19" fill="#A6D8EE"/><text x="130" y="171.5" fill="#2557B3">하카타·호텔</text>
         <rect x="226" y="244" width="58" height="19" fill="#A6D8EE"/><text x="232" y="257.5" fill="#2557B3">다자이후</text>
         <rect x="72" y="160" width="34" height="19" fill="#A6D8EE"/><text x="78" y="173.5" fill="#2557B3">텐진</text>
-        <rect x="8" y="126" width="68" height="19" fill="#A6D8EE"/><text x="14" y="139.5" fill="#2557B3">오호리 공원</text>
+        <rect x="8" y="126" width="68" height="19" fill="#FBFAF6" stroke="#9C740C" stroke-dasharray="3 2"/><text x="14" y="139.5" fill="#9C740C">오호리 공원</text>
         <rect x="100" y="108" width="44" height="19" fill="#A6D8EE"/><text x="106" y="121.5" fill="#2557B3">나카스</text>
         <rect x="204" y="40" width="68" height="19" fill="#A6D8EE"/><text x="210" y="53.5" fill="#2557B3">난스이가쿠</text>
       </g>
@@ -472,7 +709,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <circle cx="156" cy="142" r="9" fill="#E2533B"/><text x="156" y="145.5" fill="#fff">2</text>
         <circle cx="214" cy="251" r="9" fill="#E2533B"/><text x="214" y="254.5" fill="#fff">3</text>
         <circle cx="92" cy="145" r="9" fill="#E2533B"/><text x="92" y="148.5" fill="#fff">4</text>
-        <circle cx="50" cy="156" r="9" fill="#E2533B"/><text x="50" y="159.5" fill="#fff">5</text>
+        <circle cx="50" cy="156" r="9" fill="#FBFAF6" stroke="#9C740C" stroke-width="2" stroke-dasharray="3 2"/><text x="50" y="159.5" fill="#9C740C">5</text>
         <circle cx="122" cy="136" r="9" fill="#E2533B"/><text x="122" y="139.5" fill="#fff">6</text>
         <circle cx="288" cy="50" r="9" fill="#E2533B"/><text x="288" y="53.5" fill="#fff">7</text>
       </g>
@@ -484,15 +721,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <span style="--c:var(--green)"><i></i>DAY 2</span>
     <span style="--c:var(--teal)"><i></i>DAY 3</span>
     <span style="--c:var(--mustard)"><i></i>DAY 4</span>
-    <span class="muted" style="font-weight:500">점선은 도보 · 료칸은 왕복 직행버스</span>
+    <span class="muted" style="font-weight:500">점선은 도보 · 긴 점선은 선택 · 료칸은 왕복 직행버스</span>
   </div>
   <ol class="spots">
     <li><i>1</i>후쿠오카 공항 국제선</li>
     <li><i>2</i>하카타역 · 호텔</li>
     <li><i>3</i>다자이후 텐만구</li>
     <li><i>4</i>텐진</li>
-    <li><i>5</i>오호리 공원</li>
-    <li><i>6</i>나카스 · 구시다 신사</li>
+    <li><i style="background:var(--paper-2);color:var(--mustard-ink);box-shadow:inset 0 0 0 1.5px var(--mustard-ink)">5</i>오호리 공원 (선택)</li>
+    <li><i>6</i>나카스 · 구시다 신사 · 캐널시티</li>
     <li><i>7</i>난스이가쿠 료칸</li>
   </ol>
 </section>
@@ -505,13 +742,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--red);--f:#fff">D1</span>공항 국제선 → 하카타역</strong><small>니시테츠 직행버스</small></span><span class="yen">¥380</span></li>
     <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--green);--f:#fff">D2</span>하카타 → 다자이후</strong><small>직행버스 ‘타비토’</small></span><span class="yen">¥780</span></li>
     <li><span class="ic"><svg aria-hidden="true"><use href="#i-train"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--green);--f:#fff">D2</span>다자이후 → 텐진</strong><small>니시테츠 전철, 후츠카이치 환승</small></span><span class="yen">¥480</span></li>
-    <li><span class="ic"><svg aria-hidden="true"><use href="#i-sub"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--green);--f:#fff">D2</span>텐진 → 오호리 공원</strong><small>지하철 공항선</small></span><span class="yen">¥210</span></li>
+    <li><span class="ic"><svg aria-hidden="true"><use href="#i-sub"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--green);--f:#fff">D2</span>나카스카와바타 → 하카타</strong><small>지하철 공항선 (돈키호테 후 호텔로)</small></span><span class="yen">¥210</span></li>
     <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--teal);--f:var(--olive)">D3</span>하카타 → 료칸 앞</strong><small>JR큐슈버스 노가타선 직행</small></span><span class="yen">¥1,070</span></li>
     <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--mustard);--f:var(--olive)">D4</span>료칸 앞 → 하카타</strong><small>JR큐슈버스 노가타선 직행</small></span><span class="yen">¥1,070</span></li>
     <li><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span><span class="w"><strong><span class="d" style="--b:var(--mustard);--f:var(--olive)">D4</span>하카타역 → 공항 국제선</strong><small>니시테츠 직행버스</small></span><span class="yen">¥380</span></li>
   </ol>
   <div class="total"><span>합계 · 택시 제외</span><span><b>¥4,370</b><small>2인 ¥8,740</small></span></div>
-  <p class="note">버스는 현금으로 내면 20엔씩 더 비싸요(공항버스 ¥400, 타비토 ¥800). 2일차 저녁 이동과 야타이 뒤 택시비는 빠져 있어요. 료칸 버스 요금은 하카타→료칸 방향으로 조회한 금액이고, 돌아오는 방향도 같을 것으로 봤어요. 종점이 山の神인 버스는 료칸까지 가지 않아요.</p>
+  <p class="note"><b>선택 일정 교통비는 합계에서 빠져 있어요:</b> 오호리 공원 지하철 ¥210, 후쿠오카 타워 버스(운임 확인 필요). 택시도 별도예요. 버스는 현금으로 내면 20엔씩 더 비싸요(공항버스 ¥400, 타비토 ¥800). 료칸 버스 요금은 하카타→료칸 방향으로 조회한 금액이고, 돌아오는 방향도 같을 것으로 봤어요. 종점이 山の神인 버스는 료칸까지 가지 않아요.</p>
   <div class="box" style="--c:var(--cobalt)"><b>IC 카드 하나면 끝</b><br>지하철·버스·JR 모두 교통 IC 카드(모바일 스이카 등)로 탈 수 있어요. 잔액이 모자라면 내릴 때 정산기에서 충전하면 됩니다.</div>
 </section>
 
@@ -662,7 +899,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     pos.textContent=(i+1)+' / '+panels.length;
     [].forEach.call(dots.children,function(d,j){d.className=j===i?'on':'';});
     prev.disabled=i===0; next.disabled=i===panels.length-1;
-    try{ history.replaceState(null,'','#'+panels[i].id); }catch(e){}
   }
   strip.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(sync);},{passive:true});
   document.addEventListener('click',function(e){
@@ -676,8 +912,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     if(e.key==='ArrowRight') next.onclick(); else if(e.key==='ArrowLeft') prev.onclick();
   });
   window.addEventListener('hashchange',function(){go(location.hash.slice(1),true);});
-  var start=location.hash.slice(1)||todayId;
-  requestAnimationFrame(function(){ if(start) go(start,false); sync(); fit(); });
+  // 첫 화면: 여행 날짜(일본 시간 12/12–15)면 그날 DAY, 아니면 표지. 주소 끝의 #은 무시하고 지워요.
+  var start=todayId;
+  try{ if(location.hash) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+  requestAnimationFrame(function(){ if(start) go(start,false); else { strip.scrollLeft=0; window.scrollTo(0,0); } sync(); fit(); });
 
   // 체크리스트 (이 기기에만 저장)
   var KEY='fuk-1212-checks';
@@ -693,6 +931,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} prog();});
   });
   prog();
+
+  // 선택 일정 접기/펼치기 상태 (이 기기에만 저장, 체크리스트와 별도 키)
+  var OKEY='fuk-1212-open';
+  var openSaved={}; try{openSaved=JSON.parse(localStorage.getItem(OKEY)||'{}')||{};}catch(e){}
+  [].forEach.call(document.querySelectorAll('details.opt'),function(d){
+    if(openSaved[d.dataset.key]) d.open=true;
+    d.addEventListener('toggle',function(){ openSaved[d.dataset.key]=d.open; try{localStorage.setItem(OKEY,JSON.stringify(openSaved));}catch(e){} fit(); });
+  });
 
   // QR 코드
   [].forEach.call(document.querySelectorAll('[data-qr]'),function(a){
