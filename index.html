@@ -238,6 +238,35 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tax h3{font:800 15px var(--f-head);color:var(--cobalt);margin-bottom:6px}
 .tax ul{margin:0;padding-left:18px}
 .qrs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* 체크리스트가 5개를 넘으면 5개씩 옆으로 넘기기 */
+.chkpage{display:flex;flex-direction:column;min-width:0}
+#checks.paged{flex-direction:row;align-items:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#checks.paged::-webkit-scrollbar{display:none}
+#checks.paged .chkpage{flex:0 0 100%;scroll-snap-align:start}
+.chkpage:empty{display:none}
+.chkpager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:-6px}
+.chkpager button{border:1.5px solid var(--line);background:var(--paper-2);color:var(--olive);width:34px;height:30px;font:700 16px/1 var(--f-head);border-radius:3px;cursor:pointer}
+.chkpager button:disabled{opacity:.3;cursor:default}
+.chkpager span{font:600 12px var(--f-mono);color:var(--text-2);min-width:36px;text-align:center}
+.cdots{display:flex;gap:5px}
+.cdots i{width:6px;height:6px;background:var(--line);display:block;transition:width .2s,background .2s}
+.cdots i.on{width:18px;background:var(--green)}
+/* 내가 추가한 짐 */
+.checks label.mine,.checks label.withdel{grid-template-columns:22px 1fr auto;align-items:start}
+.restore{align-self:flex-start;border:1.5px dashed var(--line);background:transparent;color:var(--text-2);font:700 12.5px var(--f-head);padding:8px 10px;border-radius:3px;cursor:pointer}
+.checks label.mine small{color:var(--green)}
+.del{border:0;background:transparent;color:var(--text-2);font:700 20px/1 var(--f-head);min-width:34px;height:30px;padding:0 6px;cursor:pointer;border-radius:3px}
+.del.arm{background:var(--red);color:#fff;font-size:12.5px}
+.addrow{display:flex;gap:8px;margin:0}
+.addrow input{flex:1;min-width:0;font:500 15px var(--f-body);padding:10px 12px;border:1.5px solid var(--line);background:var(--paper-2);color:var(--text);border-radius:3px}
+.addrow input::placeholder{color:var(--text-2)}
+.addrow button{flex:0 0 auto;font:700 14px var(--f-head);background:var(--green);color:#fff;border:0;padding:0 18px;border-radius:3px;cursor:pointer}
+/* 친구 기념품 리스트 */
+.gifts{display:flex;flex-direction:column;gap:10px;border-top:2px dashed var(--line);padding-top:16px}
+.gifts-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.gifts h3{font:800 20px/1.2 var(--f-head);color:var(--olive);margin-top:6px}
+.gifts-hd span{font:600 12px var(--f-mono);color:var(--text-2)}
+.cond{display:inline-block;margin:5px 0 3px;font:700 11.5px/1 var(--f-head);background:var(--red);color:#fff;padding:5px 7px;border-radius:2px}
 .qr{background:var(--paper-2);padding:10px;display:flex;flex-direction:column;gap:7px;text-decoration:none;min-width:0}
 .qr .code{background:#fff;aspect-ratio:1;max-width:100%;display:grid;place-items:center;padding:6px}
 .qr .code svg{width:100%;height:auto;display:block}
@@ -789,8 +818,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 
 <!-- ===== CHECK ===== -->
-<section class="panel" id="check" data-label="출국 전 체크" style="--c:var(--cobalt)">
-  <div class="band"><span class="serial">BEFORE YOU GO · 2026FUK 000002</span><h2>출국 전 체크</h2></div>
+<section class="panel" id="check" data-label="출국/입국 전 체크" style="--c:var(--cobalt)">
+  <div class="band"><span class="serial">BEFORE YOU GO &amp; COME BACK · 2026FUK 000002</span><h2>출국/입국 전 체크</h2></div>
   <div class="progress" aria-live="polite"><div><i id="prog"></i></div><span id="progtxt">0 / 8</span></div>
   <div class="checks" id="checks">
     <label><input type="checkbox" id="c-vjw"><span><b>Visit Japan Web 등록</b><small>나 + 엄마(동반 가족). 입국 심사·세관 QR을 미리 캡처해 두기.</small></span></label>
@@ -802,6 +831,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <label><input type="checkbox" id="c-adapter"><span><b>돼지코 어댑터 (A타입)</b></span></label>
     <label><input type="checkbox" id="c-passport"><span><b>여권 실물</b><small>면세 받으려면 살 때마다 실물 여권이 필요해요.</small></span></label>
   </div>
+  <div class="chkpager" id="chkpager" hidden><button type="button" id="chkprev" aria-label="체크리스트 앞 장">‹</button><div class="cdots" id="cdots" aria-hidden="true"></div><span id="chkpos">1 / 1</span><button type="button" id="chknext" aria-label="체크리스트 다음 장">›</button></div>
+  <form class="addrow" id="addform" autocomplete="off">
+    <input type="text" id="addinput" maxlength="40" placeholder="챙길 짐 추가 (예: 상비약, 우산)" aria-label="체크리스트에 추가할 짐">
+    <button type="submit">추가</button>
+  </form>
+  <p class="note" style="margin-top:-8px">체크리스트는 5개씩 옆으로 넘겨서 봐요. 추가·삭제한 내용은 이 휴대폰에만 저장돼요. 지우려면 × 를 두 번 누르세요. 기본 항목은 지워도 아래 버튼으로 다시 살릴 수 있어요.</p>
+  <button type="button" class="restore" id="restore-checks" hidden>지운 기본 항목 다시 보이기</button>
   <div class="tax">
     <h3>2026.11.1부터 바뀐 면세</h3>
     <ul>
@@ -818,6 +854,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <a class="qr" target="_blank" rel="noopener" href="https://www.japan.travel/en/ca/news/changes-are-coming-to-tax-free-shopping-in-japan/" data-qr><span class="code"></span><strong>새 면세 제도</strong><small>일본정부관광국(JNTO)</small></a>
     <a class="qr" target="_blank" rel="noopener" href="https://nansuikaku.com/access/index.html" data-qr><span class="code"></span><strong>료칸 교통 안내</strong><small>난스이가쿠 공식 홈페이지</small></a>
     <a class="qr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=福岡空港国際線ターミナル" data-qr><span class="code"></span><strong>공항 국제선</strong><small>구글 지도</small></a>
+  </div>
+  <div class="gifts">
+    <div class="gifts-hd"><div><div class="eyebrow">Souvenirs for friends</div><h3>친구 기념품 리스트</h3></div><span id="gifttxt">0 / 3</span></div>
+    <div class="checks" id="gifts">
+      <label><input type="checkbox" id="g-anua"><span><b>아누아 아젤라산 10 또는 15 히알루론 홍조 수딩 세럼 · 30ml (1.01 fl oz)</b><span class="cond">₩24,000보다 쌀 때만 구매</span><small>제품 영문 표기: ANUA Azelaic Acid 10 (또는 15) + Hyaluron. 엔화 가격에 그날 환율을 곱해서 비교하기.</small></span></label>
+      <label><input type="checkbox" id="g-yuskin"><span><b>유스킨 hana 핸드크림 · 금목서 향</b><small>일본어: ユースキン hana ハンドクリーム キンモクセイ(金木犀)</small></span></label>
+      <label><input type="checkbox" id="g-bath"><span><b>파우치형 입욕제</b><small>일본어: 入浴剤(分包・個包装タイプ). 한 번 쓸 양씩 포장된 것.</small></span></label>
+    </div>
+    <button type="button" class="restore" id="restore-gifts" hidden>지운 기념품 다시 보이기</button>
+    <p class="note">세럼·핸드크림은 용기 하나가 100ml 이하면 기내에 들고 탈 수 있어요(1L 투명 지퍼백). 면세 받을 물건은 위 안내대로 부치는 짐에 넣지 말고 들고 가기.</p>
   </div>
 </section>
 
@@ -922,15 +968,134 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   var saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
   var boxes=[].slice.call(document.querySelectorAll('#checks input'));
   function prog(){
-    var n=boxes.filter(function(b){return b.checked;}).length;
-    document.getElementById('prog').style.width=(n/boxes.length*100)+'%';
-    document.getElementById('progtxt').textContent=n+' / '+boxes.length;
+    var all=[].slice.call(document.querySelectorAll('#checks input[type=checkbox]')).filter(function(b){ return !b.closest('label').hidden; });
+    var n=all.filter(function(b){return b.checked;}).length;
+    document.getElementById('prog').style.width=(all.length?n/all.length*100:0)+'%';
+    document.getElementById('progtxt').textContent=n+' / '+all.length;
+    paginate();
   }
+
+  // 체크리스트 장 나누기 (5개씩, 좌우로 넘김)
+  var PER=5;
+  function chkStep(){ var c=document.getElementById('checks'); return c.clientWidth+20; }
+  function chkPage(){ var c=document.getElementById('checks'); return Math.round(c.scrollLeft/chkStep()); }
+  function chkPages(){ var vis=[].filter.call(document.querySelectorAll('#checks label'),function(l){ return !l.hidden; }).length; return Math.max(1,Math.ceil(vis/PER)); }
+  function chkSync(){
+    var pages=chkPages(), p=Math.min(chkPage(),pages-1);
+    document.getElementById('chkpos').textContent=(p+1)+' / '+pages;
+    [].forEach.call(document.getElementById('cdots').children,function(d,j){ d.className=j===p?'on':''; });
+    document.getElementById('chkprev').disabled=p<=0;
+    document.getElementById('chknext').disabled=p>=pages-1;
+  }
+  function paginate(){
+    var c=document.getElementById('checks'), pager=document.getElementById('chkpager');
+    // 보이는 항목 5개마다 한 장(.chkpage)으로 묶기. 순서는 그대로, 숨긴 항목은 앞 항목과 같은 장에.
+    var labels=[].slice.call(c.querySelectorAll('label'));
+    var keep=c.scrollLeft, page=null, cnt=0, made=[];
+    labels.forEach(function(l){
+      if(!page || (!l.hidden && cnt>=PER)){ page=document.createElement('div'); page.className='chkpage'; made.push(page); cnt=0; }
+      page.appendChild(l); if(!l.hidden) cnt++;
+    });
+    [].slice.call(c.querySelectorAll('.chkpage')).forEach(function(p){ if(made.indexOf(p)<0) p.parentNode.removeChild(p); });
+    made.forEach(function(p){ c.appendChild(p); });
+    c.scrollLeft=keep;
+    var pages=chkPages();
+    c.classList.toggle('paged',pages>1);
+    pager.hidden=pages<2;
+    var dots=document.getElementById('cdots');
+    if(dots.children.length!==pages){ dots.innerHTML=''; for(var k=0;k<pages;k++) dots.appendChild(document.createElement('i')); }
+    if(pages<2) c.scrollLeft=0;
+    chkSync();
+  }
+  (function(){
+    var c=document.getElementById('checks'), r=0;
+    c.addEventListener('scroll',function(){ cancelAnimationFrame(r); r=requestAnimationFrame(chkSync); },{passive:true});
+    document.getElementById('chkprev').addEventListener('click',function(){ c.scrollTo({left:(chkPage()-1)*chkStep(),behavior:'smooth'}); });
+    document.getElementById('chknext').addEventListener('click',function(){ c.scrollTo({left:(chkPage()+1)*chkStep(),behavior:'smooth'}); });
+    window.addEventListener('resize',chkSync);
+  })();
   boxes.forEach(function(b){
     b.checked=!!saved[b.id];
     b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} prog();});
   });
+
+  // × 를 두 번 눌러야 지워지는 버튼
+  function makeDel(name,onDel){
+    var del=document.createElement('button'); del.type='button'; del.className='del'; del.textContent='×';
+    del.setAttribute('aria-label',name+' 지우기');
+    var t=0;
+    del.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(!del.classList.contains('arm')){ del.classList.add('arm'); del.textContent='지우기'; t=setTimeout(function(){ del.classList.remove('arm'); del.textContent='×'; },3000); return; }
+      clearTimeout(t); onDel();
+    });
+    return del;
+  }
+
+  // 기본 항목·기념품 지우기 = 숨김 (이 기기에만 저장, 체크 기록은 그대로 두고 다시 보이기 가능)
+  var HKEY='fuk-1212-hidden';
+  var hiddenIds=[]; try{hiddenIds=JSON.parse(localStorage.getItem(HKEY)||'[]');}catch(e){}
+  if(!Array.isArray(hiddenIds)) hiddenIds=[];
+  function saveHidden(){ try{localStorage.setItem(HKEY,JSON.stringify(hiddenIds));}catch(e){} }
+  var deletables=[];
+  function setupDeletable(list,restoreId,after){
+    var btn=document.getElementById(restoreId);
+    function apply(){
+      var n=0;
+      list.forEach(function(b){ var h=hiddenIds.indexOf(b.id)>=0; b.closest('label').hidden=h; if(h) n++; });
+      btn.hidden=!n; btn.textContent=btn.textContent.replace(/ \(\d+\)$/,'')+(n?' ('+n+')':'');
+    }
+    list.forEach(function(b){
+      var l=b.closest('label'); l.classList.add('withdel');
+      l.appendChild(makeDel(l.querySelector('b').textContent,function(){ if(hiddenIds.indexOf(b.id)<0) hiddenIds.push(b.id); saveHidden(); apply(); after(); }));
+    });
+    btn.addEventListener('click',function(){ var ids=list.map(function(b){return b.id;}); hiddenIds=hiddenIds.filter(function(id){ return ids.indexOf(id)<0; }); saveHidden(); apply(); after(); });
+    apply();
+  }
+  setupDeletable(boxes,'restore-checks',function(){ prog(); });
+
+  // 내가 추가한 짐 (이 기기에만 저장, 기본 체크리스트와 별도 키)
+  var MKEY='fuk-1212-mine';
+  var mine=[]; try{mine=JSON.parse(localStorage.getItem(MKEY)||'[]');}catch(e){}
+  if(!Array.isArray(mine)) mine=[];
+  var checksEl=document.getElementById('checks');
+  function saveMine(){ try{localStorage.setItem(MKEY,JSON.stringify(mine));}catch(e){} }
+  function renderMine(){
+    [].forEach.call(checksEl.querySelectorAll('label.mine'),function(l){ l.parentNode.removeChild(l); });
+    mine.forEach(function(it){
+      var l=document.createElement('label'); l.className='mine';
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!it.done;
+      cb.addEventListener('change',function(){ it.done=cb.checked; saveMine(); prog(); });
+      var sp=document.createElement('span');
+      var b=document.createElement('b'); b.textContent=String(it.text||'');
+      var sm=document.createElement('small'); sm.textContent='내가 추가한 짐';
+      sp.appendChild(b); sp.appendChild(sm);
+      var del=makeDel(String(it.text||''),function(){ mine=mine.filter(function(x){ return x!==it; }); saveMine(); renderMine(); prog(); });
+      l.appendChild(cb); l.appendChild(sp); l.appendChild(del);
+      checksEl.appendChild(l);
+    });
+  }
+  document.getElementById('addform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var inp=document.getElementById('addinput'); var v=inp.value.trim();
+    if(!v) return;
+    mine.push({text:v.slice(0,40),done:false}); saveMine(); inp.value=''; renderMine(); prog();
+    var c=document.getElementById('checks'); c.scrollTo({left:c.scrollWidth,behavior:'smooth'});
+  });
+  renderMine();
   prog();
+
+  // 친구 기념품 리스트 (이 기기에만 저장, 위 체크리스트와 별도 키)
+  var GKEY='fuk-1212-gifts';
+  var gsaved={}; try{gsaved=JSON.parse(localStorage.getItem(GKEY)||'{}')||{};}catch(e){}
+  var gboxes=[].slice.call(document.querySelectorAll('#gifts input'));
+  function gprog(){ var vis=gboxes.filter(function(b){ return !b.closest('label').hidden; }); document.getElementById('gifttxt').textContent=vis.filter(function(b){return b.checked;}).length+' / '+vis.length; }
+  gboxes.forEach(function(b){
+    b.checked=!!gsaved[b.id];
+    b.addEventListener('change',function(){gsaved[b.id]=b.checked;try{localStorage.setItem(GKEY,JSON.stringify(gsaved));}catch(e){} gprog();});
+  });
+  setupDeletable(gboxes,'restore-gifts',function(){ gprog(); });
+  gprog();
 
   // 선택 일정 접기/펼치기 상태 (이 기기에만 저장, 체크리스트와 별도 키)
   var OKEY='fuk-1212-open';
