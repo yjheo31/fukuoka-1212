@@ -261,6 +261,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .addrow input{flex:1;min-width:0;font:500 15px var(--f-body);padding:10px 12px;border:1.5px solid var(--line);background:var(--paper-2);color:var(--text);border-radius:3px}
 .addrow input::placeholder{color:var(--text-2)}
 .addrow button{flex:0 0 auto;font:700 14px var(--f-head);background:var(--green);color:#fff;border:0;padding:0 18px;border-radius:3px;cursor:pointer}
+.addrow.two{flex-wrap:wrap}
+.addrow.two .memo{flex:1 0 100%;order:3;font-size:14px}
 /* 친구 기념품 리스트 */
 .gifts{display:flex;flex-direction:column;gap:10px;border-top:2px dashed var(--line);padding-top:16px}
 .gifts-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
@@ -862,6 +864,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <label><input type="checkbox" id="g-yuskin"><span><b>유스킨 hana 핸드크림 · 금목서 향</b><small>일본어: ユースキン hana ハンドクリーム キンモクセイ(金木犀)</small></span></label>
       <label><input type="checkbox" id="g-bath"><span><b>파우치형 입욕제</b><small>일본어: 入浴剤(分包・個包装タイプ). 한 번 쓸 양씩 포장된 것.</small></span></label>
     </div>
+    <form class="addrow two" id="giftform" autocomplete="off">
+      <input type="text" id="giftinput" maxlength="40" placeholder="부탁받은 기념품 추가" aria-label="기념품 리스트에 추가할 물건">
+      <button type="submit">추가</button>
+      <input type="text" id="giftmemo" class="memo" maxlength="40" placeholder="메모 (선택): 누구 부탁인지, 가격 조건 등" aria-label="기념품 메모">
+    </form>
     <button type="button" class="restore" id="restore-gifts" hidden>지운 기념품 다시 보이기</button>
     <p class="note">세럼·핸드크림은 용기 하나가 100ml 이하면 기내에 들고 탈 수 있어요(1L 투명 지퍼백). 면세 받을 물건은 위 안내대로 부치는 짐에 넣지 말고 들고 가기.</p>
   </div>
@@ -1089,12 +1096,42 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   var GKEY='fuk-1212-gifts';
   var gsaved={}; try{gsaved=JSON.parse(localStorage.getItem(GKEY)||'{}')||{};}catch(e){}
   var gboxes=[].slice.call(document.querySelectorAll('#gifts input'));
-  function gprog(){ var vis=gboxes.filter(function(b){ return !b.closest('label').hidden; }); document.getElementById('gifttxt').textContent=vis.filter(function(b){return b.checked;}).length+' / '+vis.length; }
+  function gprog(){ var vis=[].slice.call(document.querySelectorAll('#gifts input[type=checkbox]')).filter(function(b){ return !b.closest('label').hidden; }); document.getElementById('gifttxt').textContent=vis.filter(function(b){return b.checked;}).length+' / '+vis.length; }
   gboxes.forEach(function(b){
     b.checked=!!gsaved[b.id];
     b.addEventListener('change',function(){gsaved[b.id]=b.checked;try{localStorage.setItem(GKEY,JSON.stringify(gsaved));}catch(e){} gprog();});
   });
   setupDeletable(gboxes,'restore-gifts',function(){ gprog(); });
+
+  // 내가 추가한 기념품 (이 기기에만 저장, 별도 키)
+  var MGKEY='fuk-1212-mygifts';
+  var mygifts=[]; try{mygifts=JSON.parse(localStorage.getItem(MGKEY)||'[]');}catch(e){}
+  if(!Array.isArray(mygifts)) mygifts=[];
+  var giftsEl=document.getElementById('gifts');
+  function saveMyGifts(){ try{localStorage.setItem(MGKEY,JSON.stringify(mygifts));}catch(e){} }
+  function renderMyGifts(){
+    [].forEach.call(giftsEl.querySelectorAll('label.mine'),function(l){ l.parentNode.removeChild(l); });
+    mygifts.forEach(function(it){
+      var l=document.createElement('label'); l.className='mine';
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!it.done;
+      cb.addEventListener('change',function(){ it.done=cb.checked; saveMyGifts(); gprog(); });
+      var sp=document.createElement('span');
+      var b=document.createElement('b'); b.textContent=String(it.text||'');
+      var sm=document.createElement('small'); sm.textContent=it.memo?String(it.memo):'내가 추가한 기념품';
+      sp.appendChild(b); sp.appendChild(sm);
+      var del=makeDel(String(it.text||''),function(){ mygifts=mygifts.filter(function(x){ return x!==it; }); saveMyGifts(); renderMyGifts(); gprog(); });
+      l.appendChild(cb); l.appendChild(sp); l.appendChild(del);
+      giftsEl.appendChild(l);
+    });
+  }
+  document.getElementById('giftform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var inp=document.getElementById('giftinput'), memo=document.getElementById('giftmemo');
+    var v=inp.value.trim(); if(!v){ inp.focus(); return; }
+    mygifts.push({text:v.slice(0,40),memo:memo.value.trim().slice(0,40),done:false});
+    saveMyGifts(); inp.value=''; memo.value=''; renderMyGifts(); gprog();
+  });
+  renderMyGifts();
   gprog();
 
   // 선택 일정 접기/펼치기 상태 (이 기기에만 저장, 체크리스트와 별도 키)
