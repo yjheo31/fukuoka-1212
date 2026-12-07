@@ -77,7 +77,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   scroll-padding-left:max(16px,env(safe-area-inset-left,0px))}
 .strip::-webkit-scrollbar{display:none}
-.panel{flex:0 0 calc(100% - 14px);min-width:0;scroll-snap-align:start;background:var(--paper);padding:22px 20px 26px;position:relative;
+.panel{flex:0 0 calc(100% - 14px);min-width:0;scroll-snap-align:start;scroll-snap-stop:always;background:var(--paper);padding:22px 20px 26px;position:relative;
   display:flex;flex-direction:column;gap:18px;border-radius:2px;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(75,73,27,.35)}
 @media (min-width:760px){
   .strip{gap:0;align-items:stretch;box-shadow:0 22px 40px -26px rgba(75,73,27,.45);margin-inline:0;padding-inline:0;scroll-padding-left:0;height:auto!important}
@@ -242,7 +242,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chkpage{display:flex;flex-direction:column;min-width:0}
 #checks.paged{flex-direction:row;align-items:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 #checks.paged::-webkit-scrollbar{display:none}
-#checks.paged .chkpage{flex:0 0 100%;scroll-snap-align:start}
+#checks.paged .chkpage{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .chkpage:empty{display:none}
 .chkpager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:-6px}
 .chkpager button{border:1.5px solid var(--line);background:var(--paper-2);color:var(--olive);width:34px;height:30px;font:700 16px/1 var(--f-head);border-radius:3px;cursor:pointer}
